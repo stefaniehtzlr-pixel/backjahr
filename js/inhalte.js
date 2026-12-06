@@ -118,6 +118,8 @@ const Inhalte = (() => {
       ablauf: ohneLeer(f['Ablauf'] || []).map(z => z.replace(/^\d+\.\s+/, '').trim()),
       hilfen: ohneLeer(f['Wenn etwas schiefgeht'] || []).map(z => z.replace(/^-\s+/, '').trim()),
       monate,
+      illustration: text(f['Illustration'] || []),
+      bildbeschreibung: text(f['Bildbeschreibung'] || []),
     };
   }
 

@@ -827,6 +827,12 @@ Grundteig
 ### Kommt vor in
 April, Juli, September
 
+### Illustration
+g-hefeteig.jpg
+
+### Bildbeschreibung
+Grundteig 01: Hefeteig. 01 Milch & Butter erwärmen (37 °C, handwarm). 02 Hefeteig kneten. 03 Teig gehen lassen.
+
 ## Grundlage: Mürbeteig
 
 ### Art
@@ -846,6 +852,12 @@ Grundteig
 
 ### Kommt vor in
 Februar, August, Dezember
+
+### Illustration
+g-muerbeteig.jpg
+
+### Bildbeschreibung
+Grundteig 02: Mürbeteig (3-2-1). 1. Proportionen: 3 Mehl, 2 Butter, 1 Zucker. 2. Schnell kneten: schnell zusammenfügen, ohne Überarbeiten. 3. Kühlen: 30–60 Min im Kühlschrank ruhen lassen.
 
 ## Grundlage: Rührteig
 
@@ -867,6 +879,12 @@ Grundteig
 ### Kommt vor in
 Januar, März, Mai, Juni
 
+### Illustration
+g-ruehrteig.jpg
+
+### Bildbeschreibung
+Grundteig 03: Rührteig. 1 Aufschlagen: weiche Butter und Zucker. 2 Ei für Ei unterrühren. 3 Unterheben: Mehl und Backpulver.
+
 ## Grundlage: Backform vorbereiten
 
 ### Art
@@ -878,6 +896,12 @@ Grundtechnik
 3. Springform: Backpapier mit dem Rand einspannen, dann Boden nicht fetten.
 4. Öl nur als Spray.
 
+### Illustration
+g-backform-garprobe.jpg
+
+### Bildbeschreibung
+Grundtechniken A & E: Backform & Garprobe. 1. Backform vorbereiten. 2. Springform auskleiden. 3. Garprobe (Stäbchenprobe).
+
 ## Grundlage: Eier trennen
 
 ### Art
@@ -886,6 +910,12 @@ Grundtechnik
 ### Ablauf
 1. Ei an Kante aufschlagen, Eigelb zwischen den Schalenhälften hin- und hergleiten lassen, Eiweiß in Schale darunter auffangen.
 2. Kein Eigelb ins Eiweiß.
+
+### Illustration
+g-eier-trennen-eischnee.jpg
+
+### Bildbeschreibung
+Grundtechniken B & C: Eier trennen & Eischnee. 01 Eier trennen. 02 Eischnee schlagen. 03 Unterheben.
 
 ## Grundlage: Eischnee schlagen und unterheben
 
@@ -901,6 +931,12 @@ Grundtechnik
 ### Kommt vor in
 Januar, März
 
+### Illustration
+g-eier-trennen-eischnee.jpg
+
+### Bildbeschreibung
+Grundtechniken B & C: Eier trennen & Eischnee. 01 Eier trennen. 02 Eischnee schlagen. 03 Unterheben.
+
 ## Grundlage: Garprobe (Stäbchenprobe)
 
 ### Art
@@ -910,3 +946,9 @@ Grundtechnik
 1. Holzstäbchen an der dicksten Stelle einstechen; trocken, kein Teig = fertig.
 2. Bei haftendem Teig 2 bis 3 Minuten verlängern; bei Früchten nur in den Teig stechen.
 3. Biskuit: Fingerprobe; Plätzchen: goldbraun.
+
+### Illustration
+g-backform-garprobe.jpg
+
+### Bildbeschreibung
+Grundtechniken A & E: Backform & Garprobe. 1. Backform vorbereiten. 2. Springform auskleiden. 3. Garprobe (Stäbchenprobe).

@@ -299,6 +299,9 @@
       h('h1', { class: 'titel', style: 'margin-top:8px' }, g.titel),
       g.kurzbeschreibung ? h('p', { class: 'kurzbeschreibung' }, g.kurzbeschreibung) : null,
       g.ablauf.length ? h('section', { class: 'abschnitt' }, h('ol', { class: 'ablauf' }, g.ablauf.map(a => h('li', {}, h('span', {}, a))))) : null,
+      g.illustration ? h('figure', { class: 'erklaerbild' },
+        h('img', { src: `illustrationen/${g.illustration}`, alt: g.bildbeschreibung || '', loading: 'lazy', width: '1200', height: '896',
+          onerror: e => { e.target.closest('figure').remove(); } })) : null,
       g.hilfen.length ? h('section', { class: 'abschnitt' }, hilfe(T.schiefgeht, h('ul', {}, g.hilfen.map(x => h('li', {}, x))))) : null,
       g.monate.length ? h('section', { class: 'abschnitt' }, h('h2', { class: 'etikett' }, T.kommtVorIn),
         h('ul', { class: 'monats-links' }, g.monate.map(mo => {

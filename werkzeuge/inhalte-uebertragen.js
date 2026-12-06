@@ -148,6 +148,16 @@ function uebertrageRezepte(text) {
 // ---------- Grundlagen ----------
 const GRUNDTEIG_VON = {}; // Monat -> Grundteig (aus der Grundlagen-Datei)
 const AUSGEBLENDET = ['Kuvertüre schmelzen']; // Entscheidung Steffi, 06.12.2026
+// Erklärbilder (Steffi, 06.12.2026). Bildbeschreibung = Abschrift der Bildtexte, für Screenreader.
+const ILLUSTRATION = {
+  'Hefeteig': ['g-hefeteig.jpg', 'Grundteig 01: Hefeteig. 01 Milch & Butter erwärmen (37 °C, handwarm). 02 Hefeteig kneten. 03 Teig gehen lassen.'],
+  'Mürbeteig': ['g-muerbeteig.jpg', 'Grundteig 02: Mürbeteig (3-2-1). 1. Proportionen: 3 Mehl, 2 Butter, 1 Zucker. 2. Schnell kneten: schnell zusammenfügen, ohne Überarbeiten. 3. Kühlen: 30–60 Min im Kühlschrank ruhen lassen.'],
+  'Rührteig': ['g-ruehrteig.jpg', 'Grundteig 03: Rührteig. 1 Aufschlagen: weiche Butter und Zucker. 2 Ei für Ei unterrühren. 3 Unterheben: Mehl und Backpulver.'],
+  'Eier trennen': ['g-eier-trennen-eischnee.jpg', 'Grundtechniken B & C: Eier trennen & Eischnee. 01 Eier trennen. 02 Eischnee schlagen. 03 Unterheben.'],
+  'Eischnee schlagen und unterheben': ['g-eier-trennen-eischnee.jpg', 'Grundtechniken B & C: Eier trennen & Eischnee. 01 Eier trennen. 02 Eischnee schlagen. 03 Unterheben.'],
+  'Backform vorbereiten': ['g-backform-garprobe.jpg', 'Grundtechniken A & E: Backform & Garprobe. 1. Backform vorbereiten. 2. Springform auskleiden. 3. Garprobe (Stäbchenprobe).'],
+  'Garprobe (Stäbchenprobe)': ['g-backform-garprobe.jpg', 'Grundtechniken A & E: Backform & Garprobe. 1. Backform vorbereiten. 2. Springform auskleiden. 3. Garprobe (Stäbchenprobe).'],
+};
 function monateAus(text) { return MONATE.filter(m => new RegExp(`(^|[\\s,])${m}(\\s|,|\\(|$)`).test(text)); }
 
 function uebertrageGrundlagen(text) {
@@ -211,6 +221,7 @@ function uebertrageGrundlagen(text) {
       else melde(bereich, 'Ablauf', 'PFLICHTFELD FEHLT', '');
       if (hilfen.length) out.push('### Wenn etwas schiefgeht', ...hilfen.map(h => `- ${h}`), '');
       if (monate.length) out.push('### Kommt vor in', monate.join(', '), '');
+      if (ILLUSTRATION[titel]) out.push('### Illustration', ILLUSTRATION[titel][0], '', '### Bildbeschreibung', ILLUSTRATION[titel][1], '');
     }
   }
   return out;
@@ -244,6 +255,13 @@ const p = [
   '- Widmung: fehlt noch (Willkommensseite zeigt nur App-Name und Knopf).',
   '- Grundlagen-Übersicht (S6): SPEC nennt einen Einleitungssatz; der Text fehlt in der Inhaltsdatei, wird ausgeblendet.',
   "- „So geht's“-Verweise aus Schritten auf Grundtechniken (Phase 3): in der Inhaltsdatei noch nicht festgelegt.",
+  '',
+  '## Erklärbilder Grundlagen (06.12.2026)',
+  '- Bildbeschreibungen (für Screenreader) sind Abschriften der Bildtexte, von Claude Code erstellt – bitte gegenlesen (inhalte/backjahr.md, Feld „Bildbeschreibung“).',
+  '- Hefeteig-Bild nennt „37 °C handwarm“. Die Inhaltsdatei nennt keine Milchtemperatur (Satz stammt aus einer ausgelassenen Quellen-Notiz, Grundlagen „Lücken“). Bild und Text widersprechen sich nicht, aber das Bild sagt mehr als der Text.',
+  '- Bildtitel „Grundtechniken B & C“ und „A & E“ nutzen die interne Nummerierung; in der App gibt es keine Buchstaben.',
+  '- Rührteig-Bild Schritt 3 „Unterheben“; die Inhaltsdatei sagt „zum Schluss Mehl mit Backpulver“ (ohne „unterheben“).',
+  '- Bild „Spezialtechniken: Flechten & Schichten“ (April, August, November) ist keiner Grundlage zugeordnet und nicht eingebunden; liegt als material/illustrationen/s-flechten-rollen-04-08-11.jpg.',
   '',
 ];
 const bereiche = [...new Set(pruef.map(x => x.bereich))];

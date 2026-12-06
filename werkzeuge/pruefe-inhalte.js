@@ -24,7 +24,7 @@ function istTeilfolge(teil, ganz) {
 
 const VERBOTEN = /\[zu prüfen\]|https?:\/\/|Quelle|Rechnung|Hinweise \(intern\)/;
 // Felder, die die Übertragung selbst setzt (Verknüpfungen, keine Texte)
-const STRUKTUR = new Set(['Status', 'Grundteig', 'Art', 'Kommt vor in']);
+const STRUKTUR = new Set(['Status', 'Grundteig', 'Art', 'Kommt vor in', 'Illustration', 'Bildbeschreibung']);
 
 const fehler = [];
 let feld = '', abschnitt = '', imKommentar = false, geprueft = 0;
