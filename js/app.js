@@ -1,0 +1,324 @@
+// Backjahr 2027 – Bildschirme S1–S7 und Navigation
+// Adressen: #/willkommen · #/start · #/rezept/03 · #/rezept/03/schritt/4 · #/rezept/03/fertig
+//           #/grundlagen · #/grundlagen/eier-trennen
+// Phase 1: Haken werden nur im Arbeitsspeicher gemerkt (Speichern folgt in Phase 2).
+'use strict';
+
+(() => {
+  const app = document.getElementById('app');
+  let daten = null;
+
+  // ---------- Texte der Oberfläche (SPEC.md Abschnitt 6) ----------
+  const T = {
+    losGehts: "Los geht's",
+    appName: 'Backjahr 2027',
+    erstesRezept: 'Dein erstes Rezept',
+    grundlagenHinweis: 'Neu beim Backen? Starte mit den Grundlagen.',
+    rezeptFolgt: 'Rezept folgt',
+    zumRezept: 'Zum Rezept',
+    backenStarten: 'Backen starten',
+    zutatenNeu: 'Zutatenliste neu starten',
+    duBrauchst: 'Du brauchst', zutaten: 'Zutaten', grundteig: 'Grundteig',
+    backtipps: 'Backtipps', geschmack: 'Geschmack variieren', haltbarkeit: 'Haltbarkeit & Aufbewahren',
+    schrittVon: (n, m) => `Schritt ${n} von ${m}`,
+    ofen: 'Ofen', tipp: 'Tipp zu diesem Schritt', soGehts: "So geht's",
+    zurueck: 'Zurück', weiter: 'Weiter', fertig: 'Fertig',
+    geschafft: 'Geschafft! Lass es dir schmecken.', gebacken: 'Gebacken', nochNicht: 'Noch nicht, zurück zum Rezept',
+    grundlagen: 'Grundlagen', grundteige: 'Die drei Grundteige', grundtechniken: 'Grundtechniken',
+    kommtVorIn: 'Kommt vor in', schiefgeht: 'Wenn etwas schiefgeht',
+    leer: 'Dieses Rezept ist noch im Ofen. Schau bald wieder vorbei.',
+    fehler: 'Bei diesem Rezept fehlt noch etwas. Steffi kümmert sich darum.',
+    schliessen: 'Schließen', widmung: 'Widmung', start: 'Start',
+    zeit: 'Zeit', schwierigkeit: 'Schwierigkeit', ergibt: 'Ergibt',
+  };
+
+  // ---------- Symbole (Strichzeichnungen) ----------
+  const S = {
+    herz: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>',
+    haken: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    hakenWeiss: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FDFBF7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    rechts: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    links: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    kreuz: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    plus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    flamme: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.3 3.6-8.8 1.9 1.4 2.4 3.3 2.2 5 1-.6 1.8-1.8 2-3.3 2.4 1.9 3.2 4.6 3.2 7.1 0 3.6-2.6 6.2-4.5 6.2z"/></svg>',
+  };
+
+  // ---------- Merkzustand (Phase 1: nur im Arbeitsspeicher) ----------
+  const zustand = { zutaten: {}, gebacken: new Set() };
+  const zutatenSet = nr => (zustand.zutaten[nr] = zustand.zutaten[nr] || new Set());
+
+  // ---------- DOM-Helfer: baut Elemente sicher (Texte immer als Text, nie als HTML) ----------
+  function h(tag, attrs, ...kinder) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === false || v == null) continue;
+      if (k === 'svg') el.insertAdjacentHTML('beforeend', v);
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'class') el.className = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kind of kinder.flat()) {
+      if (kind == null || kind === false) continue;
+      el.append(kind instanceof Node ? kind : document.createTextNode(String(kind)));
+    }
+    return el;
+  }
+  const symbol = name => { const s = document.createElement('span'); s.style.display = 'inline-flex'; s.innerHTML = S[name]; return s; };
+
+  function zeige(...kinder) {
+    app.replaceChildren(...kinder);
+    window.scrollTo(0, 0);
+    const kopf = app.querySelector('h1');
+    if (kopf) { kopf.setAttribute('tabindex', '-1'); kopf.focus({ preventScroll: true }); }
+  }
+
+  // Aufklappbarer Bereich (zu beim Öffnen des Screens)
+  function hilfe(titel, inhalt, extraKlasse) {
+    return h('details', { class: 'hilfe' + (extraKlasse ? ' ' + extraKlasse : '') },
+      h('summary', {}, h('span', {}, titel), h('span', { class: 'plus', svg: S.plus })),
+      h('div', { class: 'hilfe-inhalt' }, inhalt));
+  }
+  function bloeckeAlsDom(bloecke) {
+    return bloecke.map(b => b.art === 'liste' ? h('ul', {}, b.punkte.map(p => h('li', {}, p))) : h('p', {}, b.text));
+  }
+
+  // ---------- Monatslogik (Grundform; Testdatum folgt in Phase 2) ----------
+  function vorderesRezept() {
+    const jetzt = new Date();
+    if (jetzt < new Date(2027, 0, 1)) return { rezept: daten.rezepte[0], vorJahr: true };
+    return { rezept: daten.rezepte[jetzt.getMonth()], vorJahr: false };
+  }
+
+  const rezeptNach = nr => daten.rezepte.find(r => r.nr === nr);
+  const grundlageNach = titel => daten.grundlagen.find(g => g.titel === titel);
+  const rezeptVonMonat = monat => daten.rezepte.find(r => r.monat === monat);
+
+  // Zurück dorthin, woher man kam (innerhalb der App), sonst zum Ersatzziel
+  let innereSchritte = 0;
+  function zurueckOder(ersatz) {
+    if (innereSchritte > 0) history.back(); else location.hash = ersatz;
+  }
+
+  // ---------- S1 Willkommen ----------
+  function willkommenInhalt() {
+    return [
+      h('span', { class: 'zeichen', svg: S.herz }),
+      h('h1', { class: 'titel-gross' }, T.appName),
+      daten.widmung ? h('p', { class: 'widmung' }, daten.widmung) : null,
+    ];
+  }
+  function s1() {
+    zeige(h('div', { class: 'willkommen' },
+      ...willkommenInhalt(),
+      h('a', { class: 'knopf knopf-haupt', href: '#/start' }, T.losGehts)));
+  }
+  function widmungEinblenden() {
+    const schliessen = () => { ebene.remove(); herzKnopf && herzKnopf.focus(); };
+    const herzKnopf = document.activeElement;
+    const ebene = h('div', { class: 'einblendung', role: 'dialog', 'aria-modal': 'true', 'aria-label': T.widmung },
+      h('button', { class: 'symbol-knopf schliessen', type: 'button', 'aria-label': T.schliessen, onclick: schliessen, svg: S.kreuz }),
+      h('div', { class: 'willkommen' }, ...willkommenInhalt(),
+        h('button', { class: 'knopf knopf-neben', type: 'button', onclick: schliessen }, T.schliessen)));
+    ebene.addEventListener('keydown', e => { if (e.key === 'Escape') schliessen(); });
+    document.body.append(ebene);
+    ebene.querySelector('.schliessen').focus();
+  }
+
+  // ---------- S2 Start ----------
+  function s2() {
+    const { rezept, vorJahr } = vorderesRezept();
+    const folgt = rezept.status !== 'fertig';
+    const karte = h('section', { class: 'monatskarte', 'aria-labelledby': 'karte-titel' },
+      h('span', { class: 'etikett markierung' }, vorJahr ? T.erstesRezept : rezept.monat),
+      vorJahr ? h('span', { class: 'etikett' }, rezept.monat) : null,
+      h('h2', { class: 'titel', id: 'karte-titel' }, folgt ? T.rezeptFolgt : rezept.titel),
+      !folgt && rezept.kurzbeschreibung ? h('p', { class: 'nebentext' }, rezept.kurzbeschreibung) : null,
+      h('a', { class: 'knopf knopf-haupt', href: `#/rezept/${rezept.nr}` }, T.zumRezept, symbol('rechts')));
+
+    const kacheln = h('ul', { class: 'kacheln' }, daten.rezepte.map(r => {
+      const gebacken = zustand.gebacken.has(r.nr);
+      return h('li', {}, h('a', { class: 'kachel' + (r === rezept ? ' ist-vorn' : ''), href: `#/rezept/${r.nr}` },
+        h('span', { class: 'kachel-monat' }, r.monat),
+        h('span', { class: 'kachel-titel' }, r.status === 'fertig' ? r.titel : T.rezeptFolgt),
+        gebacken ? h('span', { class: 'kachel-haken', 'aria-label': T.gebacken, svg: S.haken }) : null));
+    }));
+
+    zeige(h('div', { class: 'seite' },
+      h('header', { class: 'kopf kopf-start' },
+        h('h1', { class: 'titel-gross' }, T.appName),
+        h('button', { class: 'symbol-knopf herz', type: 'button', 'aria-label': T.widmung, onclick: widmungEinblenden, svg: S.herz })),
+      karte,
+      h('section', { class: 'abschnitt', 'aria-label': 'Monate' }, kacheln),
+      h('section', { class: 'abschnitt' },
+        h('a', { class: 'grundlagen-link', href: '#/grundlagen' }, h('span', {}, T.grundlagenHinweis), h('span', { class: 'pfeil', svg: S.rechts })))));
+  }
+
+  // ---------- S3 Rezept-Überblick ----------
+  function s3(nr) {
+    const r = rezeptNach(nr);
+    if (!r) return nichtGefunden();
+    const kopf = h('header', { class: 'kopf' },
+      h('a', { class: 'zurueck-link', href: '#/start' }, symbol('links'), T.start),
+      h('span', { class: 'etikett' }, r.monat));
+
+    if (r.status !== 'fertig') {
+      return zeige(h('div', { class: 'seite' }, kopf,
+        h('div', { class: 'leer' }, h('h1', { class: 'titel' }, T.rezeptFolgt), h('p', {}, T.leer),
+          h('a', { class: 'knopf knopf-neben', href: '#/start' }, symbol('links'), T.start))));
+    }
+
+    const eckdaten = h('dl', { class: 'eckdaten' },
+      r.zeit ? [h('dt', {}, T.zeit), h('dd', {}, r.zeit)] : null,
+      r.schwierigkeit ? [h('dt', {}, T.schwierigkeit), h('dd', {}, r.schwierigkeit)] : null,
+      r.ergibt ? [h('dt', {}, T.ergibt), h('dd', {}, r.ergibt)] : null);
+
+    const g = r.grundteig && grundlageNach(r.grundteig);
+    const haken = zutatenSet(r.nr);
+    const zutatenListe = r.zutaten.map((gruppe, gi) => h('div', { class: 'zutatengruppe' },
+      gruppe.name ? h('h3', {}, gruppe.name) : null,
+      h('ul', { class: 'zutaten' }, gruppe.eintraege.map((eintrag, ei) => {
+        const schluessel = `${gi}-${ei}`;
+        return h('li', { class: 'zutat' }, h('label', {},
+          h('input', { type: 'checkbox', checked: haken.has(schluessel),
+            onchange: e => { e.target.checked ? haken.add(schluessel) : haken.delete(schluessel); } }),
+          h('span', { class: 'kaestchen', svg: S.hakenWeiss }),
+          h('span', { class: 'zutat-text' }, eintrag)));
+      }))));
+
+    const hilfen = [
+      r.backtipps.length ? hilfe(T.backtipps, bloeckeAlsDom(r.backtipps)) : null,
+      r.geschmack.length ? hilfe(T.geschmack, bloeckeAlsDom(r.geschmack)) : null,
+      r.haltbarkeit.length ? hilfe(T.haltbarkeit, bloeckeAlsDom(r.haltbarkeit)) : null,
+    ].filter(Boolean);
+
+    zeige(h('div', { class: 'seite' }, kopf,
+      h('h1', { class: 'titel' }, r.titel),
+      r.kurzbeschreibung ? h('p', { class: 'kurzbeschreibung' }, r.kurzbeschreibung) : null,
+      r.fehlt.length ? h('p', { class: 'hinweis-fehler', role: 'status' }, T.fehler) : null,
+      eckdaten,
+      h('div', { class: 'ueberblick-raster' },
+        h('div', { class: 'teil-info' },
+          r.geraete.length ? h('section', { class: 'abschnitt' }, h('h2', { class: 'etikett' }, T.duBrauchst),
+            h('ul', { class: 'geraete' }, r.geraete.map(x => h('li', {}, x)))) : null,
+          g ? h('section', { class: 'abschnitt' }, h('h2', { class: 'etikett' }, T.grundteig),
+            h('a', { class: 'verweis', href: `#/grundlagen/${g.slug}` },
+              h('span', {}, `${T.grundteig}: `, h('strong', {}, g.titel)), h('span', { class: 'pfeil', svg: S.rechts }))) : null),
+        r.zutaten.length ? h('section', { class: 'abschnitt teil-zutaten' }, h('h2', { class: 'etikett' }, T.zutaten), zutatenListe,
+          h('button', { class: 'knopf knopf-leise', type: 'button', style: 'margin-top:12px',
+            onclick: () => { haken.clear(); app.querySelectorAll('.zutat input').forEach(i => { i.checked = false; }); } }, T.zutatenNeu)) : null,
+        hilfen.length ? h('section', { class: 'abschnitt teil-hilfen' }, hilfen) : null),
+      r.schritte.length ? h('div', { class: 'aktionsleiste' },
+        h('a', { class: 'knopf knopf-haupt', href: `#/rezept/${r.nr}/schritt/1` }, T.backenStarten, symbol('rechts'))) : null));
+  }
+
+  // ---------- S4 Schritt ----------
+  function s4(nr, n) {
+    const r = rezeptNach(nr);
+    if (!r || r.status !== 'fertig' || !r.schritte.length) return nichtGefunden();
+    const m = r.schritte.length;
+    n = Math.min(Math.max(1, n), m);
+    const s = r.schritte[n - 1];
+    const technik = s.sogehts && grundlageNach(s.sogehts);
+    const zurueck = () => { location.hash = n === 1 ? `#/rezept/${nr}` : `#/rezept/${nr}/schritt/${n - 1}`; };
+    const weiter = () => { location.hash = n === m ? `#/rezept/${nr}/fertig` : `#/rezept/${nr}/schritt/${n + 1}`; };
+
+    zeige(h('div', { class: 'schritt-seite' },
+      h('header', { class: 'schritt-kopf' },
+        h('a', { class: 'symbol-knopf', href: `#/rezept/${nr}`, 'aria-label': T.schliessen, svg: S.kreuz }),
+        h('div', { class: 'fortschritt' },
+          h('span', { class: 'fortschritt-text' }, T.schrittVon(n, m)),
+          h('div', { class: 'balken', role: 'progressbar', 'aria-valuemin': '1', 'aria-valuemax': String(m), 'aria-valuenow': String(n), 'aria-label': T.schrittVon(n, m) },
+            h('div', { class: 'balken-fuellung', style: `width:${(n / m) * 100}%` })))),
+      h('div', { class: 'schritt-inhalt' },
+        h('h1', { class: 'schritt-text' }, s.text),
+        s.ofen ? h('p', { class: 'ofen' }, h('span', { svg: S.flamme }), h('span', {}, h('strong', {}, `${T.ofen}: `), s.ofen)) : null,
+        s.tipp.length ? hilfe(T.tipp, s.tipp.map(t => h('p', {}, t)), 'schritt-tipp') : null,
+        technik ? h('a', { class: 'verweis', href: `#/grundlagen/${technik.slug}` },
+          h('span', {}, `${T.soGehts}: `, h('strong', {}, technik.titel)), h('span', { class: 'pfeil', svg: S.rechts })) : null),
+      h('nav', { class: 'schritt-fuss' },
+        h('button', { class: 'knopf knopf-neben', type: 'button', onclick: zurueck }, symbol('links'), T.zurueck),
+        h('button', { class: 'knopf knopf-haupt', type: 'button', onclick: weiter }, n === m ? T.fertig : T.weiter, symbol('rechts')))));
+  }
+
+  // ---------- S5 Fertig ----------
+  function s5(nr) {
+    const r = rezeptNach(nr);
+    if (!r || r.status !== 'fertig') return nichtGefunden();
+    zeige(h('div', { class: 'seite' },
+      h('div', { class: 'fertig' },
+        h('span', { class: 'etikett' }, r.monat),
+        h('h1', { class: 'titel-gross' }, T.geschafft),
+        r.haltbarkeit.length ? h('div', { class: 'fertig-box' }, h('h2', { class: 'etikett' }, T.haltbarkeit), bloeckeAlsDom(r.haltbarkeit)) : null,
+        h('div', { class: 'fertig-aktionen' },
+          h('button', { class: 'knopf knopf-haupt', type: 'button',
+            onclick: () => { zustand.gebacken.add(r.nr); location.hash = '#/start'; } }, symbol('haken'), T.gebacken),
+          h('a', { class: 'knopf knopf-leise', href: `#/rezept/${r.nr}` }, T.nochNicht)))));
+  }
+
+  // ---------- S6 Grundlagen-Übersicht ----------
+  function s6() {
+    const eintrag = g => h('li', {}, h('a', { class: 'grundlage-eintrag', href: `#/grundlagen/${g.slug}` },
+      h('span', {},
+        h('span', { class: 'name' }, g.titel),
+        g.kurzbeschreibung ? h('span', { class: 'nebentext', style: 'display:block' }, g.kurzbeschreibung) : null,
+        g.monate.length ? h('span', { class: 'monate', style: 'display:block' }, `${T.kommtVorIn}: ${g.monate.join(', ')}`) : null),
+      h('span', { class: 'pfeil', svg: S.rechts })));
+    const gruppe = (titel, art) => {
+      const liste = daten.grundlagen.filter(g => g.art === art);
+      return liste.length ? h('section', { class: 'abschnitt' }, h('h2', { class: 'zwischentitel', style: 'margin-bottom:16px' }, titel),
+        h('ul', { class: 'grundlagen-liste' }, liste.map(eintrag))) : null;
+    };
+    zeige(h('div', { class: 'seite' },
+      h('header', { class: 'kopf' }, h('a', { class: 'zurueck-link', href: '#/start' }, symbol('links'), T.start)),
+      h('h1', { class: 'titel-gross' }, T.grundlagen),
+      gruppe(T.grundteige, 'Grundteig'),
+      gruppe(T.grundtechniken, 'Grundtechnik')));
+  }
+
+  // ---------- S7 Grundlagen-Seite ----------
+  function s7(slug) {
+    const g = daten.grundlagen.find(x => x.slug === slug);
+    if (!g) return nichtGefunden();
+    zeige(h('div', { class: 'seite' },
+      h('header', { class: 'kopf' },
+        h('button', { class: 'zurueck-link', type: 'button', style: 'background:none;border:0;cursor:pointer',
+          onclick: () => zurueckOder('#/grundlagen') }, symbol('links'), T.zurueck),
+        h('a', { class: 'zurueck-link', href: '#/start' }, T.start)),
+      h('span', { class: 'etikett' }, g.art),
+      h('h1', { class: 'titel', style: 'margin-top:8px' }, g.titel),
+      g.kurzbeschreibung ? h('p', { class: 'kurzbeschreibung' }, g.kurzbeschreibung) : null,
+      g.ablauf.length ? h('section', { class: 'abschnitt' }, h('ol', { class: 'ablauf' }, g.ablauf.map(a => h('li', {}, h('span', {}, a))))) : null,
+      g.hilfen.length ? h('section', { class: 'abschnitt' }, hilfe(T.schiefgeht, h('ul', {}, g.hilfen.map(x => h('li', {}, x))))) : null,
+      g.monate.length ? h('section', { class: 'abschnitt' }, h('h2', { class: 'etikett' }, T.kommtVorIn),
+        h('ul', { class: 'monats-links' }, g.monate.map(mo => {
+          const r = rezeptVonMonat(mo);
+          return h('li', {}, h('a', { href: `#/rezept/${r.nr}` }, mo));
+        }))) : null));
+  }
+
+  function nichtGefunden() { location.replace('#/start'); }
+
+  function fehlerSeite() {
+    zeige(h('div', { class: 'seite' }, h('div', { class: 'leer' }, h('h1', { class: 'titel' }, T.appName), h('p', { class: 'hinweis-fehler' }, T.fehler))));
+  }
+
+  // ---------- Navigation ----------
+  function route() {
+    if (!daten) return;
+    document.querySelectorAll('.einblendung').forEach(e => e.remove());
+    const teile = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const [a, b, c, d] = teile;
+    if (!a || a === 'willkommen') return s1();
+    if (a === 'start') return s2();
+    if (a === 'rezept' && b && !c) return s3(b);
+    if (a === 'rezept' && b && c === 'schritt') return s4(b, parseInt(d, 10) || 1);
+    if (a === 'rezept' && b && c === 'fertig') return s5(b);
+    if (a === 'grundlagen' && !b) return s6();
+    if (a === 'grundlagen' && b) return s7(b);
+    nichtGefunden();
+  }
+  window.addEventListener('hashchange', () => { innereSchritte++; route(); });
+
+  Inhalte.lade().then(d => { daten = d; route(); }).catch(err => { console.error(err); fehlerSeite(); });
+})();

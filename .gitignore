@@ -1,0 +1,9 @@
+material/
+.claude/
+node_modules/
+# interne Planung, nicht veröffentlichen
+CLAUDE.md
+SPEC.md
+PHASENPLAN.md
+START-PROMPT.md
+UEBERGABE-ANLEITUNG.md

@@ -1,0 +1,242 @@
+/* Backjahr 2027 – Gestaltung nach SPEC.md Abschnitt 8 */
+
+/* ---------- Schriften (lokal, OFL-Lizenz in schriften/) ---------- */
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../schriften/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../schriften/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../schriften/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("../schriften/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
+
+/* ---------- Design-Werte ---------- */
+:root {
+  --alabaster: #F6F3EC;   /* Seitenhintergrund */
+  --oat: #EFECE4;         /* Flächen, Kacheln */
+  --warmwhite: #FDFBF7;   /* Karten, Text auf dunklen Knöpfen */
+  --espresso: #1E1916;    /* Fließtext, Linien, Hauptknöpfe */
+  --stone: #6E655F;       /* Nebentext */
+  --tangerine: #D95326;   /* nur Grafik und große Überschriften ab 24 px */
+  --matcha: #3A4F3C;      /* Haken „gebacken“ */
+  --burgundy: #7D3F47;
+
+  --linie: rgba(30, 25, 22, 0.12);
+  --linie-stark: rgba(30, 25, 22, 0.28);
+
+  --radius-karte: 24px;
+  --radius-kasten: 18px;
+  --radius-pill: 9999px;
+
+  --schrift-titel: "Cormorant Garamond", Georgia, serif;
+  --schrift-text: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+
+  --text: 1.1875rem;      /* 19 px */
+  --text-klein: 1rem;
+  --text-schritt: 1.625rem; /* 26 px */
+  --tippflaeche: 56px;
+  --rand: clamp(20px, 4vw, 40px);
+  --breite: 780px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--alabaster);
+  color: var(--espresso);
+  font-family: var(--schrift-text);
+  font-size: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, ul, ol { margin: 0; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--tangerine); outline-offset: 3px; border-radius: 6px; }
+
+.seite { max-width: var(--breite); margin: 0 auto; padding: 24px var(--rand) 48px; }
+
+/* ---------- Typografie ---------- */
+.titel-gross { font-family: var(--schrift-titel); font-weight: 600; font-size: clamp(2.5rem, 6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+.titel { font-family: var(--schrift-titel); font-weight: 600; font-size: clamp(2.125rem, 5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; }
+.zwischentitel { font-family: var(--schrift-titel); font-weight: 600; font-size: 1.875rem; line-height: 1.15; }
+.etikett { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
+.nebentext { color: var(--stone); }
+.abschnitt { margin-top: 40px; }
+.abschnitt > .etikett { display: block; padding-bottom: 10px; border-bottom: 1px solid var(--linie); margin-bottom: 16px; }
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--tippflaeche); padding: 14px 30px;
+  border-radius: var(--radius-pill); border: 1.5px solid var(--espresso);
+  font-weight: 600; font-size: 1.0625rem; text-decoration: none; cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.knopf:active { transform: scale(0.98); }
+.knopf-haupt { background: var(--espresso); color: var(--warmwhite); }
+.knopf-neben { background: transparent; color: var(--espresso); }
+.knopf-leise { background: transparent; border-color: transparent; color: var(--espresso); text-decoration: underline; text-underline-offset: 4px; padding-inline: 12px; }
+.knopf-breit { width: 100%; }
+.knopf svg { flex: none; }
+
+.symbol-knopf {
+  width: var(--tippflaeche); height: var(--tippflaeche); flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-pill); border: 1px solid var(--linie);
+  background: var(--warmwhite); color: var(--espresso); cursor: pointer; text-decoration: none;
+}
+
+/* ---------- Kopfzeile ---------- */
+.kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--tippflaeche); margin-bottom: 24px; }
+.zurueck-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tippflaeche); padding-right: 12px; font-weight: 600; text-decoration: none; }
+
+/* ---------- S1 Willkommen ---------- */
+.willkommen { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 40px; padding: 48px var(--rand); }
+.willkommen .titel-gross { font-size: clamp(3rem, 9vw, 4.75rem); }
+.willkommen .zeichen { color: var(--tangerine); }
+.widmung { max-width: 34em; white-space: pre-line; font-size: 1.25rem; }
+
+.einblendung { position: fixed; inset: 0; z-index: 20; background: var(--alabaster); overflow-y: auto; }
+.einblendung .schliessen { position: absolute; top: 20px; right: var(--rand); }
+
+/* ---------- S2 Start ---------- */
+.kopf-start .titel-gross { font-size: clamp(2.25rem, 5.5vw, 3rem); }
+.herz { color: var(--tangerine); }
+.monatskarte {
+  background: var(--warmwhite); border: 1px solid var(--linie); border-radius: var(--radius-karte);
+  padding: clamp(28px, 5vw, 44px); display: grid; gap: 14px;
+}
+.monatskarte .titel { margin-top: 2px; }
+.monatskarte .knopf { justify-self: start; margin-top: 12px; }
+.markierung { display: inline-flex; align-items: center; gap: 8px; }
+.markierung::before { content: ""; width: 22px; height: 2px; background: var(--tangerine); }
+
+.kacheln { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kachel {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  min-height: 104px; padding: 14px 14px 12px; border-radius: var(--radius-kasten);
+  background: var(--oat); border: 1.5px solid transparent; text-decoration: none;
+}
+.kachel.ist-vorn { border-color: var(--espresso); background: var(--warmwhite); }
+.kachel-monat { font-weight: 700; font-size: 1rem; }
+.kachel-titel { font-size: 0.875rem; line-height: 1.3; color: var(--stone); }
+.kachel-haken { position: absolute; top: 10px; right: 10px; color: var(--matcha); }
+
+.grundlagen-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 72px; padding: 18px 24px; border-radius: var(--radius-kasten);
+  border: 1px solid var(--linie-stark); text-decoration: none; font-weight: 600;
+}
+.pfeil { color: var(--tangerine); flex: none; }
+
+/* ---------- S3 Rezept-Überblick ---------- */
+.kurzbeschreibung { font-size: 1.25rem; margin-top: 14px; max-width: 36em; }
+.eckdaten { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 28px 0 0; padding: 20px 0; border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); }
+.eckdaten dt { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); padding-top: 3px; }
+.eckdaten dd { margin: 0; }
+.geraete { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.geraete li { background: var(--oat); border-radius: var(--radius-pill); padding: 6px 14px; font-size: var(--text-klein); }
+.verweis {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: var(--tippflaeche); padding: 14px 20px; border-radius: var(--radius-kasten);
+  background: var(--oat); text-decoration: none;
+}
+.verweis strong { font-weight: 700; }
+
+.zutatengruppe + .zutatengruppe { margin-top: 24px; }
+.zutatengruppe h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+.zutaten { list-style: none; padding: 0; }
+.zutat label { display: flex; align-items: flex-start; gap: 16px; min-height: var(--tippflaeche); padding: 12px 0; border-bottom: 1px solid var(--linie); cursor: pointer; }
+.zutat input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.kaestchen { flex: none; width: 30px; height: 30px; margin-top: -1px; border: 1.5px solid var(--espresso); border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: var(--warmwhite); transition: background .15s ease; }
+.kaestchen svg { opacity: 0; transform: scale(.6); transition: opacity .15s ease, transform .15s ease; }
+.zutat input:checked + .kaestchen { background: var(--espresso); }
+.zutat input:checked + .kaestchen svg { opacity: 1; transform: scale(1); }
+.zutat input:checked ~ .zutat-text { text-decoration: line-through; color: var(--stone); }
+.zutat input:focus-visible + .kaestchen { outline: 3px solid var(--tangerine); outline-offset: 3px; }
+
+/* Aufklappbare Hilfen */
+.hilfe { border-bottom: 1px solid var(--linie); }
+.hilfe:first-of-type { border-top: 1px solid var(--linie); }
+.hilfe summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 64px; padding: 12px 0; cursor: pointer; font-weight: 600;
+}
+.hilfe summary::-webkit-details-marker { display: none; }
+.hilfe summary .plus { color: var(--tangerine); transition: transform .2s ease; flex: none; }
+.hilfe[open] summary .plus { transform: rotate(45deg); }
+.hilfe-inhalt { padding: 0 0 20px; display: grid; gap: 10px; }
+.hilfe-inhalt ul, .hilfe-inhalt ol { padding-left: 1.3em; display: grid; gap: 8px; }
+
+.aktionsleiste {
+  position: sticky; bottom: 0; z-index: 5;
+  margin: 40px calc(-1 * var(--rand)) -48px; padding: 16px var(--rand) calc(16px + env(safe-area-inset-bottom));
+  background: var(--alabaster); border-top: 1px solid var(--linie);
+}
+.aktionsleiste .knopf { width: 100%; }
+
+.hinweis-fehler { margin-top: 24px; padding: 16px 20px; border-radius: var(--radius-kasten); border: 1.5px solid var(--burgundy); color: var(--burgundy); font-weight: 600; }
+
+/* ---------- S4 Schritt ---------- */
+.schritt-seite { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; max-width: 860px; margin: 0 auto; padding: 20px var(--rand) calc(20px + env(safe-area-inset-bottom)); }
+.schritt-kopf { display: flex; align-items: center; gap: 16px; }
+.fortschritt { flex: 1; display: grid; gap: 8px; }
+.fortschritt-text { font-weight: 600; }
+.balken { height: 6px; border-radius: 3px; background: var(--oat); overflow: hidden; }
+.balken-fuellung { height: 100%; background: var(--tangerine); border-radius: 3px; transition: width .25s ease; }
+.schritt-inhalt { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 32px 0; }
+.schritt-text { font-size: var(--text-schritt); font-weight: 600; line-height: 1.45; max-width: 30em; }
+.ofen { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; border-radius: var(--radius-kasten); background: var(--warmwhite); border: 1px solid var(--linie); border-left: 5px solid var(--tangerine); font-size: 1.25rem; }
+.ofen svg { color: var(--tangerine); flex: none; margin-top: 2px; }
+.ofen strong { font-weight: 700; }
+.schritt-tipp { border: 1px solid var(--linie); border-radius: var(--radius-kasten); background: var(--warmwhite); padding: 0 20px; }
+.schritt-tipp summary { min-height: var(--tippflaeche); }
+.schritt-tipp .hilfe-inhalt { font-size: 1.125rem; }
+.schritt-fuss { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ---------- S5 Fertig ---------- */
+.fertig { text-align: center; display: grid; gap: 28px; justify-items: center; padding-top: 8vh; }
+.fertig .titel-gross { color: var(--tangerine); }
+.fertig-box { text-align: left; width: 100%; background: var(--warmwhite); border: 1px solid var(--linie); border-radius: var(--radius-karte); padding: 24px 28px; }
+.fertig-box ul { padding-left: 1.3em; display: grid; gap: 8px; margin-top: 12px; }
+.fertig-aktionen { display: grid; gap: 12px; width: 100%; max-width: 440px; }
+
+/* ---------- S6/S7 Grundlagen ---------- */
+.grundlagen-liste { list-style: none; padding: 0; display: grid; gap: 12px; }
+.grundlage-eintrag { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 22px; border-radius: var(--radius-kasten); background: var(--warmwhite); border: 1px solid var(--linie); text-decoration: none; }
+.grundlage-eintrag .name { font-weight: 700; }
+.grundlage-eintrag .monate { font-size: var(--text-klein); color: var(--stone); }
+.ablauf { padding-left: 0; list-style: none; counter-reset: ablauf; display: grid; gap: 14px; }
+.ablauf li { counter-increment: ablauf; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: baseline; }
+.ablauf li::before { content: counter(ablauf); font-family: var(--schrift-titel); font-weight: 600; font-size: 1.75rem; line-height: 1; color: var(--tangerine); }
+.monats-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+.monats-links a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border-radius: var(--radius-pill); background: var(--oat); text-decoration: none; font-weight: 600; }
+
+/* ---------- Leerseite / Laden ---------- */
+.leer { text-align: center; padding: 15vh 0; display: grid; gap: 24px; justify-items: center; }
+
+/* ---------- Querformat und breite Geräte ---------- */
+@media (min-width: 1000px) {
+  :root { --breite: 960px; }
+  .kacheln { grid-template-columns: repeat(6, 1fr); }
+  .start-raster { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .ueberblick-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "info zutaten" "hilfen zutaten"; gap: 0 56px; align-items: start; }
+  .teil-info { grid-area: info; }
+  .teil-zutaten { grid-area: zutaten; }
+  .teil-hilfen { grid-area: hilfen; }
+}
+/* kleine Smartphones */
+@media (max-width: 520px) {
+  :root { --text: 1.0625rem; --text-schritt: 1.375rem; }
+  .kacheln { grid-template-columns: repeat(3, 1fr); }
+  .eckdaten { grid-template-columns: 1fr; gap: 2px; }
+  .eckdaten dd { margin-bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
