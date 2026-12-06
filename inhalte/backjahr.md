@@ -8,7 +8,7 @@
 ## 01 Januar
 
 ### Titel
-Marzipan-Kugelhupf
+Marzipan-Guglhupf
 
 ### Status
 fertig
@@ -17,7 +17,7 @@ fertig
 Rührteig
 
 ### Kurzbeschreibung
-Saftiger Gugelhupf, in dem Marzipan und ein winterlicher Likör für den Geschmack sorgen.
+Saftiger Guglhupf, in dem Marzipan und ein winterlicher Likör für den Geschmack sorgen.
 
 ### Zeit
 Gesamt etwa 100 Minuten, davon 50 bis 60 Minuten im Ofen.
@@ -26,10 +26,10 @@ Gesamt etwa 100 Minuten, davon 50 bis 60 Minuten im Ofen.
 mittel
 
 ### Ergibt
-1 Gugelhupf (Form mit etwa 25 cm Durchmesser), etwa 15 Stücke
+1 Guglhupf (Form mit etwa 25 cm Durchmesser), etwa 15 Stücke
 
 ### Benötigte Geräte
-Gugelhupfform (etwa 25 cm), 2 Rührschüsseln, Handrührgerät, Küchenwaage, Messbecher, scharfes Messer und Brett, Pinsel, Holzlöffel, Holzstäbchen, Kuchengitter
+Guglhupfform (etwa 25 cm), 2 Rührschüsseln, Handrührgerät, Küchenwaage, Messbecher, scharfes Messer und Brett, Pinsel, Holzlöffel, Holzstäbchen, Kuchengitter
 
 ### Zutaten
 - 250 ml Likör (zum Beispiel Amarula, Grand Marnier, Rum oder ein anderer winterlicher Likör); enthält Alkohol
@@ -46,7 +46,7 @@ Gugelhupfform (etwa 25 cm), 2 Rührschüsseln, Handrührgerät, Küchenwaage, Me
 
 ### Schritte
 1. Hacke das Marzipan in ganz kleine Stücke. Gib es in den Likör und rühre, bis sich das Marzipan aufgelöst hat. Lass die Mischung danach beiseitestehen.
-2. Heize den Backofen vor. Fette die Gugelhupfform großzügig mit weicher Butter ein und streue sie mit Mehl aus.
+2. Heize den Backofen vor. Fette die Guglhupfform großzügig mit weicher Butter ein und streue sie mit Mehl aus.
    - Tipp: Mit einem Pinsel kommt die Butter in jede Rille.
    - Ofen: 180 °C Ober-/Unterhitze
 3. Trenne die Eier: Das Eiweiß kommt in eine saubere, fettfreie Schüssel und wird kalt gestellt, die Eigelbe in eine zweite Schüssel.
