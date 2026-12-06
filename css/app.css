@@ -139,6 +139,17 @@ a { color: inherit; }
   border: 1px solid var(--linie-stark); text-decoration: none; font-weight: 600;
 }
 .pfeil { color: var(--tangerine); flex: none; }
+/* Hinweis „Du warst bei …“ */
+.fortsetzen {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 72px; padding: 18px 24px; margin-bottom: 24px; border-radius: var(--radius-kasten);
+  background: var(--warmwhite); box-shadow: var(--schatten); text-decoration: none; font-weight: 600;
+}
+
+/* „✓ Gebacken“ im Überblick */
+.gebacken-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
+.gebacken-marke { color: var(--matcha); font-weight: 700; font-size: 1.125rem; }
+.gebacken-zeile .knopf-leise { min-height: var(--tippflaeche); }
 
 /* ---------- S3 Rezept-Überblick ---------- */
 .kurzbeschreibung { font-size: 1.25rem; margin-top: 14px; max-width: 36em; }

@@ -1,7 +1,7 @@
 // Backjahr 2027 – Bildschirme S1–S7 und Navigation
 // Adressen: #/willkommen · #/start · #/rezept/03 · #/rezept/03/schritt/4 · #/rezept/03/fertig
 //           #/grundlagen · #/grundlagen/eier-trennen
-// Phase 1: Haken werden nur im Arbeitsspeicher gemerkt (Speichern folgt in Phase 2).
+// Haken, Zutaten, Schritt und Widmung merkt sich js/speicher.js im Browser.
 'use strict';
 
 (() => {
@@ -23,6 +23,9 @@
     schrittVon: (n, m) => `Schritt ${n} von ${m}`,
     ofen: 'Ofen', tipp: 'Tipp zu diesem Schritt', soGehts: "So geht's",
     zurueck: 'Zurück', weiter: 'Weiter', fertig: 'Fertig',
+    fortsetzen: (titel, n) => `Du warst bei ${titel}, Schritt ${n}. Weiterbacken?`,
+    weiterbacken: n => `Weiterbacken bei Schritt ${n}`,
+    istGebacken: '✓ Gebacken', hakenEntfernen: 'Haken entfernen',
     geschafft: 'Geschafft! Lass es dir schmecken.', gebacken: 'Gebacken', nochNicht: 'Noch nicht, zurück zum Rezept',
     grundlagen: 'Grundlagen', grundteige: 'Die drei Grundteige', grundtechniken: 'Grundtechniken',
     kommtVorIn: 'Kommt vor in', schiefgeht: 'Wenn etwas schiefgeht',
@@ -50,10 +53,6 @@
     return h(tag, { class: klasse + ' nummern-titel', id },
       h('span', { class: 'nummer' }, nummer), h('span', { class: 'strich', 'aria-hidden': 'true' }, ' / '), titel);
   }
-
-  // ---------- Merkzustand (Phase 1: nur im Arbeitsspeicher) ----------
-  const zustand = { zutaten: {}, gebacken: new Set() };
-  const zutatenSet = nr => (zustand.zutaten[nr] = zustand.zutaten[nr] || new Set());
 
   // ---------- DOM-Helfer: baut Elemente sicher (Texte immer als Text, nie als HTML) ----------
   function h(tag, attrs, ...kinder) {
@@ -90,9 +89,17 @@
     return bloecke.map(b => b.art === 'liste' ? h('ul', {}, b.punkte.map(p => h('li', {}, p))) : h('p', {}, b.text));
   }
 
-  // ---------- Monatslogik (Grundform; Testdatum folgt in Phase 2) ----------
+  // ---------- Monatslogik ----------
+  // Testdatum nur beim lokalen Testen: http://localhost:8080/?datum=2027-03-15
+  // In der veröffentlichten Fassung wird der Zusatz ignoriert und nirgends angezeigt.
+  function heute() {
+    const lokal = ['localhost', '127.0.0.1'].includes(location.hostname);
+    const test = lokal && new URLSearchParams(location.search).get('datum');
+    const m = test && test.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+  }
   function vorderesRezept() {
-    const jetzt = new Date();
+    const jetzt = heute();
     if (jetzt < new Date(2027, 0, 1)) return { rezept: daten.rezepte[0], vorJahr: true };
     return { rezept: daten.rezepte[jetzt.getMonth()], vorJahr: false };
   }
@@ -118,7 +125,7 @@
   function s1() {
     zeige(h('div', { class: 'willkommen' },
       ...willkommenInhalt(),
-      h('a', { class: 'knopf knopf-haupt', href: '#/start' }, T.losGehts)));
+      h('a', { class: 'knopf knopf-haupt', href: '#/start', onclick: () => Speicher.merkeWidmung() }, T.losGehts)));
   }
   function widmungEinblenden() {
     const schliessen = () => { ebene.remove(); herzKnopf && herzKnopf.focus(); };
@@ -144,17 +151,26 @@
       h('a', { class: 'knopf knopf-haupt', href: `#/rezept/${rezept.nr}` }, T.zumRezept, symbol('rechts')));
 
     const kacheln = h('ul', { class: 'kacheln' }, daten.rezepte.map(r => {
-      const gebacken = zustand.gebacken.has(r.nr);
+      const gebacken = Speicher.istGebacken(r.nr);
       return h('li', {}, h('a', { class: 'kachel' + (r === rezept ? ' ist-vorn' : ''), href: `#/rezept/${r.nr}` },
         h('span', { class: 'kachel-monat' }, h('span', { class: 'kachel-nr' }, r.nr), r.monat),
         h('span', { class: 'kachel-titel' }, r.status === 'fertig' ? r.titel : T.rezeptFolgt),
         gebacken ? h('span', { class: 'kachel-haken', 'aria-label': T.gebacken, svg: S.haken }) : null));
     }));
 
+    // Fortsetzen: begonnenes, noch nicht gebackenes Rezept
+    const offen = Speicher.zuletzt();
+    const offenRezept = offen && rezeptNach(offen.nr);
+    const fortsetzen = offenRezept && offenRezept.status === 'fertig' && offen.n <= offenRezept.schritte.length
+      ? h('a', { class: 'fortsetzen', href: `#/rezept/${offenRezept.nr}/schritt/${offen.n}` },
+          h('span', {}, T.fortsetzen(offenRezept.titel, offen.n)), h('span', { class: 'pfeil', svg: S.rechts }))
+      : null;
+
     zeige(h('div', { class: 'seite' },
       h('header', { class: 'kopf kopf-start' },
         h('h1', { class: 'titel-gross' }, T.appName),
         h('button', { class: 'symbol-knopf herz', type: 'button', 'aria-label': T.widmung, onclick: widmungEinblenden, svg: S.herz })),
+      fortsetzen,
       karte,
       h('section', { class: 'abschnitt', 'aria-label': 'Monate' }, kacheln),
       h('section', { class: 'abschnitt' },
@@ -181,14 +197,23 @@
       r.ergibt ? [h('dt', {}, T.ergibt), h('dd', {}, r.ergibt)] : null);
 
     const g = r.grundteig && grundlageNach(r.grundteig);
-    const haken = zutatenSet(r.nr);
-    const zutatenListe = r.zutaten.map((gruppe, gi) => h('div', { class: 'zutatengruppe' },
+    const gemerkt = Math.min(Speicher.schritt(r.nr), r.schritte.length);
+
+    // „✓ Gebacken“ mit Knopf „Haken entfernen“ (falls versehentlich gesetzt)
+    const gebackenZeile = Speicher.istGebacken(r.nr)
+      ? h('div', { class: 'gebacken-zeile' },
+          h('span', { class: 'gebacken-marke' }, T.istGebacken),
+          h('button', { class: 'knopf knopf-leise', type: 'button',
+            onclick: () => { Speicher.setzeGebacken(r.nr, false); s3(nr); } }, T.hakenEntfernen))
+      : null;
+    // Zutaten-Haken werden am Zutatentext gemerkt (Gruppenname davor, falls zwei Gruppen dieselbe Zeile haben)
+    const zutatenListe = r.zutaten.map(gruppe => h('div', { class: 'zutatengruppe' },
       gruppe.name ? h('h3', {}, gruppe.name) : null,
-      h('ul', { class: 'zutaten' }, gruppe.eintraege.map((eintrag, ei) => {
-        const schluessel = `${gi}-${ei}`;
+      h('ul', { class: 'zutaten' }, gruppe.eintraege.map(eintrag => {
+        const schluessel = `${gruppe.name}|${eintrag}`;
         return h('li', { class: 'zutat' }, h('label', {},
-          h('input', { type: 'checkbox', checked: haken.has(schluessel),
-            onchange: e => { e.target.checked ? haken.add(schluessel) : haken.delete(schluessel); } }),
+          h('input', { type: 'checkbox', checked: Speicher.zutatAbgehakt(r.nr, schluessel),
+            onchange: e => Speicher.setzeZutat(r.nr, schluessel, e.target.checked) }),
           h('span', { class: 'kaestchen', svg: S.hakenWeiss }),
           h('span', { class: 'zutat-text' }, eintrag)));
       }))));
@@ -203,6 +228,7 @@
       nummernTitel('h1', 'titel', r.nr, r.titel),
       r.kurzbeschreibung ? h('p', { class: 'kurzbeschreibung' }, r.kurzbeschreibung) : null,
       r.fehlt.length ? h('p', { class: 'hinweis-fehler', role: 'status' }, T.fehler) : null,
+      gebackenZeile,
       eckdaten,
       h('div', { class: 'ueberblick-raster' },
         h('div', { class: 'teil-info' },
@@ -213,10 +239,12 @@
               h('span', {}, `${T.grundteig}: `, h('strong', {}, g.titel)), h('span', { class: 'pfeil', svg: S.rechts }))) : null),
         r.zutaten.length ? h('section', { class: 'abschnitt teil-zutaten' }, h('h2', { class: 'etikett' }, T.zutaten), zutatenListe,
           h('button', { class: 'knopf knopf-leise', type: 'button', style: 'margin-top:12px',
-            onclick: () => { haken.clear(); app.querySelectorAll('.zutat input').forEach(i => { i.checked = false; }); } }, T.zutatenNeu)) : null,
+            onclick: () => { Speicher.zutatenZuruecksetzen(r.nr); app.querySelectorAll('.zutat input').forEach(i => { i.checked = false; }); } }, T.zutatenNeu)) : null,
         hilfen.length ? h('section', { class: 'abschnitt teil-hilfen' }, hilfen) : null),
       r.schritte.length ? h('div', { class: 'aktionsleiste' },
-        h('a', { class: 'knopf knopf-haupt', href: `#/rezept/${r.nr}/schritt/1` }, T.backenStarten, symbol('rechts'))) : null));
+        gemerkt
+          ? h('a', { class: 'knopf knopf-haupt', href: `#/rezept/${r.nr}/schritt/${gemerkt}` }, T.weiterbacken(gemerkt), symbol('rechts'))
+          : h('a', { class: 'knopf knopf-haupt', href: `#/rezept/${r.nr}/schritt/1` }, T.backenStarten, symbol('rechts'))) : null));
   }
 
   // ---------- S4 Schritt ----------
@@ -226,6 +254,7 @@
     const m = r.schritte.length;
     n = Math.min(Math.max(1, n), m);
     const s = r.schritte[n - 1];
+    Speicher.merkeSchritt(nr, n);
     const technik = s.sogehts && grundlageNach(s.sogehts);
     const zurueck = () => { location.hash = n === 1 ? `#/rezept/${nr}` : `#/rezept/${nr}/schritt/${n - 1}`; };
     const weiter = () => { location.hash = n === m ? `#/rezept/${nr}/fertig` : `#/rezept/${nr}/schritt/${n + 1}`; };
@@ -262,7 +291,7 @@
         r.haltbarkeit.length ? h('div', { class: 'fertig-box' }, h('h2', { class: 'etikett' }, T.haltbarkeit), bloeckeAlsDom(r.haltbarkeit)) : null,
         h('div', { class: 'fertig-aktionen' },
           h('button', { class: 'knopf knopf-haupt', type: 'button',
-            onclick: () => { zustand.gebacken.add(r.nr); location.hash = '#/start'; } }, symbol('haken'), T.gebacken),
+            onclick: () => { Speicher.setzeGebacken(r.nr, true); location.hash = '#/start'; } }, symbol('haken'), T.gebacken),
           h('a', { class: 'knopf knopf-leise', href: `#/rezept/${r.nr}` }, T.nochNicht)))));
   }
 
@@ -322,7 +351,8 @@
     document.querySelectorAll('.einblendung').forEach(e => e.remove());
     const teile = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     const [a, b, c, d] = teile;
-    if (!a || a === 'willkommen') return s1();
+    // Willkommensseite nur beim ersten Öffnen auf diesem Gerät, danach direkt die Startseite
+    if (!a || a === 'willkommen') return Speicher.widmungGesehen() ? location.replace('#/start') : s1();
     if (a === 'start') return s2();
     if (a === 'rezept' && b && !c) return s3(b);
     if (a === 'rezept' && b && c === 'schritt') return s4(b, parseInt(d, 10) || 1);
