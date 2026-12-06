@@ -3,6 +3,8 @@
 /* ---------- Schriften (lokal, OFL-Lizenz in schriften/) ---------- */
 @font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap;
   src: url("../schriften/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("../schriften/cormorant-garamond-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-style: normal; font-display: swap;
   src: url("../schriften/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-style: normal; font-display: swap;
@@ -23,6 +25,7 @@
 
   --linie: rgba(30, 25, 22, 0.12);
   --linie-stark: rgba(30, 25, 22, 0.28);
+  --schatten: 0 1px 2px rgba(30, 25, 22, 0.04), 0 14px 36px rgba(30, 25, 22, 0.07);
 
   --radius-karte: 24px;
   --radius-kasten: 18px;
@@ -59,9 +62,12 @@ a { color: inherit; }
 .seite { max-width: var(--breite); margin: 0 auto; padding: 24px var(--rand) 48px; }
 
 /* ---------- Typografie ---------- */
-.titel-gross { font-family: var(--schrift-titel); font-weight: 600; font-size: clamp(2.5rem, 6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; }
-.titel { font-family: var(--schrift-titel); font-weight: 600; font-size: clamp(2.125rem, 5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; }
-.zwischentitel { font-family: var(--schrift-titel); font-weight: 600; font-size: 1.875rem; line-height: 1.15; }
+.titel-gross { font-family: var(--schrift-titel); font-weight: 700; font-size: clamp(2.5rem, 6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+.titel { font-family: var(--schrift-titel); font-weight: 700; font-size: clamp(2.25rem, 5.4vw, 3rem); line-height: 1.06; letter-spacing: -0.015em; }
+.zwischentitel { font-family: var(--schrift-titel); font-weight: 700; font-size: 1.875rem; line-height: 1.15; }
+.nummern-titel, .schritt-nummer, .kachel-nr, .ablauf li::before { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.nummern-titel .nummer, .schritt-nummer .nummer { color: var(--tangerine); }
+.nummern-titel .strich, .schritt-nummer .strich { color: var(--tangerine); font-weight: 600; }
 .etikett { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
 .nebentext { color: var(--stone); }
 .abschnitt { margin-top: 40px; }
@@ -107,8 +113,8 @@ a { color: inherit; }
 .kopf-start .titel-gross { font-size: clamp(2.25rem, 5.5vw, 3rem); }
 .herz { color: var(--tangerine); }
 .monatskarte {
-  background: var(--warmwhite); border: 1px solid var(--linie); border-radius: var(--radius-karte);
-  padding: clamp(28px, 5vw, 44px); display: grid; gap: 14px;
+  background: var(--warmwhite); border-radius: var(--radius-karte); box-shadow: var(--schatten);
+  padding: clamp(28px, 5vw, 48px); display: grid; gap: 14px;
 }
 .monatskarte .titel { margin-top: 2px; }
 .monatskarte .knopf { justify-self: start; margin-top: 12px; }
@@ -121,8 +127,9 @@ a { color: inherit; }
   min-height: 104px; padding: 14px 14px 12px; border-radius: var(--radius-kasten);
   background: var(--oat); border: 1.5px solid transparent; text-decoration: none;
 }
-.kachel.ist-vorn { border-color: var(--espresso); background: var(--warmwhite); }
-.kachel-monat { font-weight: 700; font-size: 1rem; }
+.kachel.ist-vorn { border-color: var(--espresso); background: var(--warmwhite); box-shadow: var(--schatten); }
+.kachel-monat { font-weight: 700; font-size: 1rem; display: flex; flex-direction: column; gap: 2px; }
+.kachel-nr { font-family: var(--schrift-titel); font-size: 1.75rem; line-height: 1; color: var(--tangerine); }
 .kachel-titel { font-size: 0.875rem; line-height: 1.3; color: var(--stone); }
 .kachel-haken { position: absolute; top: 10px; right: 10px; color: var(--matcha); }
 
@@ -184,35 +191,48 @@ a { color: inherit; }
 /* ---------- S4 Schritt ---------- */
 .schritt-seite { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; max-width: 860px; margin: 0 auto; padding: 20px var(--rand) calc(20px + env(safe-area-inset-bottom)); }
 .schritt-kopf { display: flex; align-items: center; gap: 16px; }
-.fortschritt { flex: 1; display: grid; gap: 8px; }
-.fortschritt-text { font-weight: 600; }
-.balken { height: 6px; border-radius: 3px; background: var(--oat); overflow: hidden; }
-.balken-fuellung { height: 100%; background: var(--tangerine); border-radius: 3px; transition: width .25s ease; }
-.schritt-inhalt { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 32px 0; }
-.schritt-text { font-size: var(--text-schritt); font-weight: 600; line-height: 1.45; max-width: 30em; }
-.ofen { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; border-radius: var(--radius-kasten); background: var(--warmwhite); border: 1px solid var(--linie); border-left: 5px solid var(--tangerine); font-size: 1.25rem; }
-.ofen svg { color: var(--tangerine); flex: none; margin-top: 2px; }
-.ofen strong { font-weight: 700; }
-.schritt-tipp { border: 1px solid var(--linie); border-radius: var(--radius-kasten); background: var(--warmwhite); padding: 0 20px; }
+.schritt-kopf .etikett { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.schritt-karte {
+  flex: 1; margin: 20px 0; display: flex; flex-direction: column; justify-content: center; gap: 26px;
+  background: var(--warmwhite); border-radius: var(--radius-karte); box-shadow: var(--schatten);
+  padding: clamp(28px, 5vw, 56px);
+}
+.schritt-nummer { font-family: var(--schrift-titel); font-weight: 700; font-size: clamp(3.5rem, 9vw, 5rem); line-height: .9; letter-spacing: -0.02em; }
+.schritt-nummer .gesamt { color: var(--espresso); }
+.schritt-text { font-size: var(--text-schritt); font-weight: 400; line-height: 1.5; max-width: 30em; }
+.ofen {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 12px;
+  padding: 12px 24px; border-radius: 28px; background: var(--tangerine); color: var(--warmwhite);
+  font-size: 1.25rem; font-weight: 700; line-height: 1.35;
+}
+.ofen svg { flex: none; }
+.schritt-tipp { border: 1px solid var(--linie); border-radius: var(--radius-kasten); background: var(--alabaster); padding: 0 20px; }
+.schritt-tipp:first-of-type { border-top: 1px solid var(--linie); }
 .schritt-tipp summary { min-height: var(--tippflaeche); }
 .schritt-tipp .hilfe-inhalt { font-size: 1.125rem; }
+.fortschritt { display: grid; gap: 10px; margin-bottom: 16px; }
+.fortschritt-text { font-size: var(--text-klein); font-weight: 600; color: var(--stone); }
+.segmente { display: flex; gap: 6px; }
+.segment { flex: 1; height: 4px; border-radius: 2px; background: rgba(30, 25, 22, 0.14); transition: background .2s ease, flex .2s ease; }
+.segment.erledigt { background: rgba(30, 25, 22, 0.45); }
+.segment.aktuell { flex: 3; background: var(--espresso); }
 .schritt-fuss { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
 /* ---------- S5 Fertig ---------- */
 .fertig { text-align: center; display: grid; gap: 28px; justify-items: center; padding-top: 8vh; }
 .fertig .titel-gross { color: var(--tangerine); }
-.fertig-box { text-align: left; width: 100%; background: var(--warmwhite); border: 1px solid var(--linie); border-radius: var(--radius-karte); padding: 24px 28px; }
+.fertig-box { text-align: left; width: 100%; background: var(--warmwhite); box-shadow: var(--schatten); border-radius: var(--radius-karte); padding: 24px 28px; }
 .fertig-box ul { padding-left: 1.3em; display: grid; gap: 8px; margin-top: 12px; }
 .fertig-aktionen { display: grid; gap: 12px; width: 100%; max-width: 440px; }
 
 /* ---------- S6/S7 Grundlagen ---------- */
 .grundlagen-liste { list-style: none; padding: 0; display: grid; gap: 12px; }
-.grundlage-eintrag { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 22px; border-radius: var(--radius-kasten); background: var(--warmwhite); border: 1px solid var(--linie); text-decoration: none; }
+.grundlage-eintrag { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 22px; border-radius: var(--radius-kasten); background: var(--warmwhite); box-shadow: var(--schatten); text-decoration: none; }
 .grundlage-eintrag .name { font-weight: 700; }
 .grundlage-eintrag .monate { font-size: var(--text-klein); color: var(--stone); }
 .ablauf { padding-left: 0; list-style: none; counter-reset: ablauf; display: grid; gap: 14px; }
-.ablauf li { counter-increment: ablauf; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: baseline; }
-.ablauf li::before { content: counter(ablauf); font-family: var(--schrift-titel); font-weight: 600; font-size: 1.75rem; line-height: 1; color: var(--tangerine); }
+.ablauf li { counter-increment: ablauf; display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: baseline; }
+.ablauf li::before { content: counter(ablauf, decimal-leading-zero); font-family: var(--schrift-titel); font-weight: 700; font-size: 1.75rem; line-height: 1; color: var(--tangerine); }
 .monats-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
 .monats-links a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border-radius: var(--radius-pill); background: var(--oat); text-decoration: none; font-weight: 600; }
 

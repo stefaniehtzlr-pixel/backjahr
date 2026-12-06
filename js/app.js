@@ -41,8 +41,15 @@
     links: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
     kreuz: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     plus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-    flamme: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.3 3.6-8.8 1.9 1.4 2.4 3.3 2.2 5 1-.6 1.8-1.8 2-3.3 2.4 1.9 3.2 4.6 3.2 7.1 0 3.6-2.6 6.2-4.5 6.2z"/></svg>',
+    thermometer: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M10 14.8V5a2 2 0 1 1 4 0v9.8a3.5 3.5 0 1 1-4 0z"/><path d="M12 9v7.5M16.5 6h2M16.5 9h2M16.5 12h2"/></svg>',
   };
+  const zweistellig = z => String(z).padStart(2, '0');
+
+  // Titel mit großer Nummer: „03 / Rüblikuchen“
+  function nummernTitel(tag, klasse, nummer, titel, id) {
+    return h(tag, { class: klasse + ' nummern-titel', id },
+      h('span', { class: 'nummer' }, nummer), h('span', { class: 'strich', 'aria-hidden': 'true' }, ' / '), titel);
+  }
 
   // ---------- Merkzustand (Phase 1: nur im Arbeitsspeicher) ----------
   const zustand = { zutaten: {}, gebacken: new Set() };
@@ -132,14 +139,14 @@
     const karte = h('section', { class: 'monatskarte', 'aria-labelledby': 'karte-titel' },
       h('span', { class: 'etikett markierung' }, vorJahr ? T.erstesRezept : rezept.monat),
       vorJahr ? h('span', { class: 'etikett' }, rezept.monat) : null,
-      h('h2', { class: 'titel', id: 'karte-titel' }, folgt ? T.rezeptFolgt : rezept.titel),
+      nummernTitel('h2', 'titel', rezept.nr, folgt ? T.rezeptFolgt : rezept.titel, 'karte-titel'),
       !folgt && rezept.kurzbeschreibung ? h('p', { class: 'nebentext' }, rezept.kurzbeschreibung) : null,
       h('a', { class: 'knopf knopf-haupt', href: `#/rezept/${rezept.nr}` }, T.zumRezept, symbol('rechts')));
 
     const kacheln = h('ul', { class: 'kacheln' }, daten.rezepte.map(r => {
       const gebacken = zustand.gebacken.has(r.nr);
       return h('li', {}, h('a', { class: 'kachel' + (r === rezept ? ' ist-vorn' : ''), href: `#/rezept/${r.nr}` },
-        h('span', { class: 'kachel-monat' }, r.monat),
+        h('span', { class: 'kachel-monat' }, h('span', { class: 'kachel-nr' }, r.nr), r.monat),
         h('span', { class: 'kachel-titel' }, r.status === 'fertig' ? r.titel : T.rezeptFolgt),
         gebacken ? h('span', { class: 'kachel-haken', 'aria-label': T.gebacken, svg: S.haken }) : null));
     }));
@@ -193,7 +200,7 @@
     ].filter(Boolean);
 
     zeige(h('div', { class: 'seite' }, kopf,
-      h('h1', { class: 'titel' }, r.titel),
+      nummernTitel('h1', 'titel', r.nr, r.titel),
       r.kurzbeschreibung ? h('p', { class: 'kurzbeschreibung' }, r.kurzbeschreibung) : null,
       r.fehlt.length ? h('p', { class: 'hinweis-fehler', role: 'status' }, T.fehler) : null,
       eckdaten,
@@ -226,16 +233,19 @@
     zeige(h('div', { class: 'schritt-seite' },
       h('header', { class: 'schritt-kopf' },
         h('a', { class: 'symbol-knopf', href: `#/rezept/${nr}`, 'aria-label': T.schliessen, svg: S.kreuz }),
-        h('div', { class: 'fortschritt' },
-          h('span', { class: 'fortschritt-text' }, T.schrittVon(n, m)),
-          h('div', { class: 'balken', role: 'progressbar', 'aria-valuemin': '1', 'aria-valuemax': String(m), 'aria-valuenow': String(n), 'aria-label': T.schrittVon(n, m) },
-            h('div', { class: 'balken-fuellung', style: `width:${(n / m) * 100}%` })))),
-      h('div', { class: 'schritt-inhalt' },
+        h('span', { class: 'etikett' }, `${r.monat} · ${r.titel}`)),
+      h('article', { class: 'schritt-karte' },
+        h('p', { class: 'schritt-nummer', 'aria-hidden': 'true' },
+          h('span', { class: 'nummer' }, zweistellig(n)), h('span', { class: 'strich' }, ' / '), h('span', { class: 'gesamt' }, zweistellig(m))),
         h('h1', { class: 'schritt-text' }, s.text),
-        s.ofen ? h('p', { class: 'ofen' }, h('span', { svg: S.flamme }), h('span', {}, h('strong', {}, `${T.ofen}: `), s.ofen)) : null,
+        s.ofen ? h('p', { class: 'ofen' }, h('span', { svg: S.thermometer }), h('span', {}, `${T.ofen}: ${s.ofen}`)) : null,
         s.tipp.length ? hilfe(T.tipp, s.tipp.map(t => h('p', {}, t)), 'schritt-tipp') : null,
         technik ? h('a', { class: 'verweis', href: `#/grundlagen/${technik.slug}` },
           h('span', {}, `${T.soGehts}: `, h('strong', {}, technik.titel)), h('span', { class: 'pfeil', svg: S.rechts })) : null),
+      h('div', { class: 'fortschritt', role: 'progressbar', 'aria-valuemin': '1', 'aria-valuemax': String(m), 'aria-valuenow': String(n), 'aria-label': T.schrittVon(n, m) },
+        h('span', { class: 'fortschritt-text' }, T.schrittVon(n, m)),
+        h('span', { class: 'segmente' }, Array.from({ length: m }, (_, i) =>
+          h('span', { class: 'segment' + (i + 1 < n ? ' erledigt' : i + 1 === n ? ' aktuell' : '') })))),
       h('nav', { class: 'schritt-fuss' },
         h('button', { class: 'knopf knopf-neben', type: 'button', onclick: zurueck }, symbol('links'), T.zurueck),
         h('button', { class: 'knopf knopf-haupt', type: 'button', onclick: weiter }, n === m ? T.fertig : T.weiter, symbol('rechts')))));
