@@ -147,7 +147,11 @@ function uebertrageRezepte(text) {
 }
 
 // Einzelbild je Rezept (Datei in illustrationen/). Steffi, 14.12.2026
-const REZEPTBILD = { 'Mai': 'mai-orangenkuchen.jpg' };
+const REZEPTBILD = {
+  'Januar': '01-januar.jpg', 'Februar': '02-februar.jpg', 'März': '03-maerz.jpg', 'April': '04-april.jpg',
+  'Mai': 'mai-orangenkuchen.jpg', 'Juni': '06-juni.jpg', 'Juli': '07-juli.jpg', 'August': '08-august.jpg',
+  'September': '09-september.jpg', 'Oktober': '10-oktober.jpg', 'November': '11-november.jpg', 'Dezember': '12-dezember.jpg',
+};
 
 // ---------- Widmung ----------
 // Abschnitt „## Widmung“ aus einer der beiden Inhaltsdateien, wörtlich.

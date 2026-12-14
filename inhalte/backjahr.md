@@ -16,6 +16,9 @@ fertig
 ### Grundteig
 Rührteig
 
+### Illustration
+01-januar.jpg
+
 ### Kurzbeschreibung
 Saftiger Gugelhupf, in dem Marzipan und ein winterlicher Likör für den Geschmack sorgen.
 
@@ -82,6 +85,9 @@ fertig
 
 ### Grundteig
 Mürbeteig
+
+### Illustration
+02-februar.jpg
 
 ### Kurzbeschreibung
 Cremiger Käsekuchen mit knusprigem Mürbeteigboden und einer weichen Quarkfüllung.
@@ -154,6 +160,9 @@ fertig
 
 ### Grundteig
 Rührteig
+
+### Illustration
+03-maerz.jpg
 
 ### Kurzbeschreibung
 Saftiger Möhrenkuchen mit Nüssen und Orange, gekrönt von Frischkäse-Frosting und Marzipanmöhrchen.
@@ -240,6 +249,9 @@ fertig
 
 ### Grundteig
 Hefeteig
+
+### Illustration
+04-april.jpg
 
 ### Kurzbeschreibung
 Geflochtene Hefenester, in die zum Schluss bunt gefärbte Eier gesetzt werden.
@@ -373,6 +385,9 @@ fertig
 ### Grundteig
 Rührteig
 
+### Illustration
+06-juni.jpg
+
 ### Kurzbeschreibung
 Luftiger Rührteig mit saftigem Sommerobst und einem cremigen Guss, direkt vom Blech.
 
@@ -444,6 +459,9 @@ fertig
 
 ### Grundteig
 Hefeteig
+
+### Illustration
+07-juli.jpg
 
 ### Kurzbeschreibung
 Weiches Zupfbrot aus Hefeteig mit Kräuterbutter und Parmesan, ein Klassiker zu Gegrilltem und Salat.
@@ -518,6 +536,9 @@ fertig
 ### Grundteig
 Mürbeteig
 
+### Illustration
+08-august.jpg
+
 ### Kurzbeschreibung
 Gedeckter Apfelkuchen vom Blech mit mürbem Teig und einer Füllung aus geriebenen Äpfeln und Zimt.
 
@@ -583,6 +604,9 @@ Zwetschgendatschi
 ### Status
 fertig
 
+### Illustration
+09-september.jpg
+
 ### Kurzbeschreibung
 Saftiger Zwetschgenkuchen mit knusprigem Streuselboden und Streuseln obendrauf, ganz ohne Hefeteig.
 
@@ -647,6 +671,9 @@ Herzhafter Zwiebelkuchen
 ### Status
 fertig
 
+### Illustration
+10-oktober.jpg
+
 ### Kurzbeschreibung
 Herzhafter Kuchen mit Zwiebeln und Schinken auf einem Quark-Öl-Teig, ganz ohne Hefe.
 
@@ -704,6 +731,9 @@ Mini Zimtröllchen
 
 ### Status
 fertig
+
+### Illustration
+11-november.jpg
 
 ### Kurzbeschreibung
 Kleine Zimtplätzchen aus einem Frischkäse-Teig, der aufgerollt, gekühlt und in dünne Scheiben geschnitten wird.
@@ -763,6 +793,9 @@ fertig
 
 ### Grundteig
 Mürbeteig
+
+### Illustration
+12-dezember.jpg
 
 ### Kurzbeschreibung
 Zarte Mandel-Mürbteigkekse, mit Nutella-Creme gefüllt und in Schokoladenglasur getunkt.

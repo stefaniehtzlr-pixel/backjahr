@@ -3,7 +3,7 @@
 // ohne Netz aus dem Speicher. Schriften und Bilder: direkt aus dem Speicher.
 // Bei neuen Bildern oder Schriften: Liste unten ergänzen und VERSION erhöhen.
 'use strict';
-const VERSION = 'backjahr-5';
+const VERSION = 'backjahr-6';
 const DATEIEN = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/inhalte.js', 'js/speicher.js', 'js/app.js', 'inhalte/backjahr.md',
@@ -13,6 +13,17 @@ const DATEIEN = [
   'illustrationen/g-hefeteig.jpg', 'illustrationen/g-muerbeteig.jpg', 'illustrationen/g-ruehrteig.jpg',
   'illustrationen/g-eier-trennen-eischnee.jpg', 'illustrationen/g-backform-garprobe.jpg',
   'illustrationen/mai-orangenkuchen.jpg',
+  'illustrationen/01-januar.jpg',
+  'illustrationen/02-februar.jpg',
+  'illustrationen/03-maerz.jpg',
+  'illustrationen/04-april.jpg',
+  'illustrationen/06-juni.jpg',
+  'illustrationen/07-juli.jpg',
+  'illustrationen/08-august.jpg',
+  'illustrationen/09-september.jpg',
+  'illustrationen/10-oktober.jpg',
+  'illustrationen/11-november.jpg',
+  'illustrationen/12-dezember.jpg',
   'symbole/symbol-192.png', 'symbole/symbol-512.png', 'symbole/apple-touch-icon.png',
 ];
 
