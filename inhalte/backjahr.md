@@ -49,6 +49,7 @@ Gugelhupfform (etwa 25 cm), 2 Rührschüsseln, Handrührgerät, Küchenwaage, Me
 
 ### Schritte
 1. Hacke das Marzipan in ganz kleine Stücke. Gib es in den Likör und rühre, bis sich das Marzipan aufgelöst hat. Lass die Mischung danach beiseitestehen.
+   - Tipp: Je kleiner das Marzipan gehackt ist, desto leichter löst es sich auf.
 2. Heize den Backofen vor. Fette die Gugelhupfform großzügig mit weicher Butter ein und streue sie mit Mehl aus.
    - Tipp: Mit einem Pinsel kommt die Butter in jede Rille.
    - Ofen: 180 °C Ober-/Unterhitze
@@ -74,6 +75,9 @@ Gugelhupfform (etwa 25 cm), 2 Rührschüsseln, Handrührgerät, Küchenwaage, Me
 
 ### Geschmack variieren
 - Jeder winterliche Likör passt: Amarula, Grand Marnier, Rum oder ein anderer Likör nach Geschmack.
+
+### Haltbarkeit & Aufbewahren
+Gut verpackt aufbewahren.
 
 ## 02 Februar
 
@@ -139,6 +143,7 @@ Füllung:
    - Tipp: Rühre nicht zu kurz. Sonst kann sich das Öl beim Backen absetzen.
 9. Nimm den gebackenen Boden aus dem Ofen und stelle die Temperatur herunter. Gieße die flüssige Quarkmasse in die noch heiße Springform. Backe den Kuchen etwa 70 Minuten.
    - Ofen: 160 °C Ober-/Unterhitze (140 °C Umluft), etwa 70 Minuten
+   - Tipp: Die Masse ist flüssig, das ist richtig so. Stelle die Form zur Sicherheit auf ein Blech.
 10. Lass den Kuchen auf einem Kuchenrost vollständig auskühlen. Entferne dann den Ring der Springform und bestäube den Kuchen nach Belieben mit Puderzucker.
 
 ### Backtipps
@@ -149,6 +154,9 @@ Füllung:
 ### Geschmack variieren
 - Mit Beeren: Nimm ein paar Himbeeren und Erdbeeren und püriere die Hälfte. Kleckse das Püree über den Kuchen und lege die übrigen ganzen Beeren obendrauf.
 - Mit Rand: doppelte Menge Mürbeteig, Füllung unverändert.
+
+### Haltbarkeit & Aufbewahren
+Wegen Quark und Eiern nach dem Auskühlen im Kühlschrank aufbewahren.
 
 ## 03 März
 
@@ -207,6 +215,7 @@ Frosting und Deko:
 2. Wasche die Möhren, schäle sie, schneide die Enden ab und raspele sie fein.
    - Tipp: Frische Möhren sind saftiger als fertig geriebene. Für mehr Biss darfst du gröber raspeln.
 3. Wasche die Orange heiß ab und reibe sie trocken. Reibe die Schale fein ab und presse die Orange aus.
+   - Tipp: Reibe nur die orange Schicht ab.
 4. Trenne die Eier. Schlage das Eiweiß mit dem Salz im hohen Becher sehr steif und stelle es kalt.
    - Tipp: Schüssel und Rührstäbe müssen fettfrei sein. Es darf kein Eigelb ins Eiweiß kommen. Steif ist es, wenn ein Messerschnitt sichtbar bleibt.
 5. Schlage Eigelbe, braunen Zucker, Zucker und Vanillezucker 3 bis 5 Minuten cremig. Rühre dann die weiche Butter unter.
@@ -368,11 +377,16 @@ Teig:
    - Tipp: Orangeat ist kandierte Orangenschale und liegt im Supermarkt im Backregal.
 5. Gib den Teig in die Form, streiche ihn glatt und backe den Kuchen.
    - Ofen: 180 °C Ober-/Unterhitze, etwa 50 Minuten
+   - Tipp: Mach am Ende die Stäbchenprobe: Ist das Holzstäbchen trocken, ist der Kuchen fertig.
 6. Steche die Oberfläche des heißen Kuchens mehrfach ein und tränke ihn mit dem Sirup.
 7. Lass den Kuchen etwa 10 Minuten in der Form abkühlen. Stürze ihn dann auf ein Kuchengitter mit Backpapier und lass ihn erkalten. Bestäube ihn nach Belieben mit Puderzucker.
 
 ### Backtipps
 - Weiche Butter und alle Zutaten möglichst zimmerwarm verwenden.
+- Den Sirup auf die noch warme Oberfläche geben, damit er einzieht.
+
+### Geschmack variieren
+- Eignet sich auch mit anderen Obstsorten.
 
 ## 06 Juni
 
@@ -436,6 +450,7 @@ Belag und Guss:
 7. Verrühre Crème fraîche, Vanillezucker, die 4 Eier, Zimt und Speisestärke auf niedrigster Stufe kurz. Gieße den Guss gleichmäßig über das Obst.
 8. Backe den Kuchen.
    - Ofen: mittlere Schiene, etwa 35 Minuten
+   - Tipp: Mach die Stäbchenprobe nur im Teig, nicht im Obst. Bei Frischobst kann es etwas länger dauern.
 9. Lass den Kuchen auf einem Kuchengitter vollständig auskühlen und bestäube ihn mit Puderzucker.
 
 ### Backtipps
@@ -446,8 +461,13 @@ Belag und Guss:
 ### Geschmack variieren
 Der Kuchen ist ein Grundrezept für Obst.
 - Beeren (Himbeeren, Heidelbeeren, Erdbeeren): verlesen; Erdbeeren erst kurz vor dem Verarbeiten waschen. Tiefgekühlte Beeren brauchen bei vergleichbaren Rezepten nicht aufgetaut zu werden.
+- Aprikosen: waschen, halbieren, entsteinen.
 - Rhabarber: waschen, putzen, nicht abziehen, in kleine Stücke schneiden. Heimischer Rhabarber hat von April bis Juni Saison, danach tiefgekühlt.
 - Ähnliche Kuchen mit Schmand-Creme erlauben auch Pfirsichschnitten oder Kirschen.
+- Frisches Obst gibt beim Backen mehr Saft ab als abgetropfte Früchte aus der Dose. Der Guss könnte dadurch wässrig bleiben.
+
+### Haltbarkeit & Aufbewahren
+Wegen Eiern und Crème fraîche im Guss abgedeckt im Kühlschrank aufbewahren.
 
 ## 07 Juli
 
@@ -512,6 +532,7 @@ Zum Einfetten: etwas Butter
    - Tipp: Es hilft, die Form beim Schichten aufrecht hinzustellen.
 10. Heize den Ofen vor und backe das Brot 35 Minuten. Decke es dann mit Alufolie ab und backe es weitere 20 Minuten.
    - Ofen: 180 °C Ober-/Unterhitze, zweite Schiene von unten, insgesamt 55 Minuten
+   - Tipp: Das Abdecken verhindert, dass die Oberseite zu dunkel wird.
 11. Lass das Brot in der Form auskühlen und stürze es dann.
 
 ### Backtipps
@@ -524,6 +545,9 @@ Zum Einfetten: etwas Butter
 - Andere Kräuter: Schnittlauch, Kerbel oder Wildkräuter.
 - Andere Butter: Tomatenbutter oder Bärlauchbutter.
 - Zusätze nach Geschmack: getrocknete Tomaten oder Oliven.
+
+### Haltbarkeit & Aufbewahren
+Am besten frisch am Backtag essen. Zum Vorbereiten: ganz fertig backen und vor Ort im Ofen wieder aufwärmen.
 
 ## 08 August
 
@@ -577,9 +601,11 @@ Außerdem:
    - Tipp: Schlage das Ei an der Kante auf und lass das Eigelb zwischen den Schalenhälften hin- und hergleiten, während das Eiweiß in eine Tasse läuft. Es darf kein Eigelb im Eiweiß bleiben.
 2. Gib Mehl und Salz in die Rührschüssel. Füge die weiche Butter in Stücken, das Eigelb und etwas Wasser hinzu.
 3. Verknete alles mit dem Knethaken und gib das Wasser nach und nach dazu, bis ein glatter Teig entsteht. Insgesamt braucht es etwa eine Tasse.
+   - Tipp: Knete nur so lange, bis alles verbunden ist. Zu langes Kneten macht die Butter weich, der Teig klebt. Bröckelt er, hilft 1 bis 2 EL Wasser.
 4. Wickle den Teig in Frischhaltefolie und stelle ihn etwa 30 Minuten kalt.
    - Tipp: Kalter Teig klebt nicht und lässt sich leichter ausrollen.
 5. Schäle die Äpfel, entferne die Kerngehäuse und reibe sie fein. Vermische sie mit Zucker und Zimt.
+   - Tipp: Geriebene Äpfel geben viel Saft ab. Lass sie kurz im Sieb abtropfen.
 6. Heize den Backofen vor und fette das Backblech leicht ein.
    - Ofen: 190 °C Ober-/Unterhitze (170 °C Heißluft)
 7. Teile den Teig in zwei gleich große Hälften. Rolle die eine Hälfte auf bemehlter Fläche zu einem Rechteck von etwa 30 × 35 cm aus, rolle sie auf das Nudelholz und rolle sie auf dem Blech wieder ab.
@@ -595,6 +621,9 @@ Außerdem:
 - Teig klebt: noch einmal 30 Minuten kühlen.
 - Den Teig nicht zu lange kneten.
 - Das Eiweiß vom Trennen aufheben, es wird später gebraucht.
+
+### Haltbarkeit & Aufbewahren
+Der Kuchen hält sich ungekühlt, mit einem Küchentuch abgedeckt, 2 bis 3 Tage und lässt sich einfrieren.
 
 ## 09 September
 
@@ -663,6 +692,9 @@ Zum Einfetten des Formrands: etwas Butter
 ### Geschmack variieren
 - Andere Früchte: Apfel, Birne, Kirschen oder Rhabarber, je nach Saison.
 
+### Haltbarkeit & Aufbewahren
+Am besten am Backtag oder am nächsten Tag essen, abgedeckt aufbewahren.
+
 ## 10 Oktober
 
 ### Titel
@@ -715,7 +747,9 @@ Füllung:
    - Ofen: 180 °C Ober-/Unterhitze (160 °C Heißluft)
 2. Schneide den Schinken in feine Streifen. Schäle die Zwiebeln, viertle sie und schneide sie in dünne Ringe.
 3. Erhitze die Margarine in einer Pfanne und dünste die Zwiebeln darin glasig.
+   - Tipp: Glasig heißt: durchscheinend und weich, aber nicht braun.
 4. Verrühre Crème fraîche, Ei, Milch und Speisestärke in einer Schüssel und rühre die Mischung unter die Zwiebeln. Mische den Schinken unter und schmecke mit Pfeffer und Salz ab.
+   - Tipp: Nimm die Pfanne dafür vom Herd, damit das Ei nicht gleich gerinnt.
 5. Mische Mehl und Backpulver in einer Schüssel. Gib die übrigen Teigzutaten dazu und verarbeite alles mit dem Knethaken erst auf niedrigster, dann auf höchster Stufe kurz zu einem glatten Teig.
    - Tipp: Nicht zu lange kneten, sonst klebt der Teig.
 6. Rolle den Teig auf dem Springformboden aus. Setze den Springformrand auf und drücke den Teig etwa 3 cm hoch an den Rand.
@@ -726,6 +760,9 @@ Füllung:
 ### Backtipps
 - Den Teig nur kurz kneten.
 - Der Kuchen lässt sich besser schneiden, wenn er etwa 10 Minuten abgekühlt ist.
+
+### Haltbarkeit & Aufbewahren
+Wegen Schinken und Ei im Kühlschrank aufbewahren.
 
 ## 11 November
 
@@ -770,7 +807,9 @@ Zimtzucker und Bestreichen:
 
 ### Schritte
 1. Verrühre die weiche Butter mit dem Frischkäse in einer Schüssel mit dem Handrührgerät.
+   - Tipp: Die Butter muss weich sein, sonst bleiben Stücke im Teig.
 2. Rühre 80 g Zucker, den Vanillezucker und das Eigelb unter.
+   - Tipp: Das Eiweiß brauchst du für dieses Rezept nicht.
 3. Mische Mehl und Backpulver, siebe die Mischung über die Masse und rühre sie unter.
 4. Rolle den Teig zwischen zwei Lagen Frischhaltefolie zu einem Rechteck von etwa 20 × 30 cm aus. Ziehe dann die obere Folie ab.
 5. Zerlasse die Butter. Bestreiche den Teig damit.
@@ -779,12 +818,18 @@ Zimtzucker und Bestreichen:
    - Tipp: Die Folie hilft dir beim Aufrollen, du musst den Teig nicht anfassen.
 8. Heize den Backofen vor und lege ein Backblech mit Backpapier aus. Wickle die Rolle aus und schneide sie in etwa ½ cm dicke Scheiben. Lege sie auf das Blech.
    - Ofen: 180 °C Ober-/Unterhitze
+   - Tipp: Passen nicht alle Plätzchen aufs Blech, backe in zwei Runden.
 9. Backe die Plätzchen auf der mittleren Schiene etwa 12 Minuten, bis sie hell gebacken sind.
    - Ofen: 180 °C Ober-/Unterhitze, mittlere Schiene, etwa 12 Minuten
+   - Tipp: „Hell“ heißt: leicht goldfarben, nicht braun.
 10. Nimm die Plätzchen aus dem Ofen und lass sie auf einem Kuchengitter auskühlen.
 
 ### Backtipps
 - Die Rolle fest in die Folie wickeln, damit sie ihre Form behält.
+- Die Rolle kühl genug lassen, bevor du sie in Scheiben schneidest.
+
+### Geschmack variieren
+- Statt Zimt: fertige Mohnmischung kaufen, wie sie zum Beispiel für Mohnstrudel angeboten wird, und aufstreichen.
 
 ## 12 Dezember
 
@@ -849,11 +894,13 @@ Zum Verzieren:
 8. Lass alle Kekse vollständig abkühlen.
 9. Setze jeweils zwei Kekse mit Nutella-Creme zu einem Törtchen zusammen.
 10. Tunke die Törtchen in die Schokoladenglasur.
+   - Tipp: Beachte die Anleitung auf der Packung der Glasur; sie muss meist erst geschmolzen werden.
 11. Verziere die Törtchen mit Pistazien.
 
 ### Backtipps
 - Mürbteig warm: klebt er, kurz kühlen. Kalt: lässt er sich besser ausrollen.
 - Die Kekse erst füllen, wenn sie ganz abgekühlt sind.
+- Die Törtchen schmecken auch gut mit einer anderen Füllung oder zum Beispiel mit weißer Kuvertüre.
 
 ### Geschmack variieren
 - Das Original ist mit Marillenmarmelade gefüllt (etwa 4 EL).
