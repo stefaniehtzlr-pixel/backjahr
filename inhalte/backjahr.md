@@ -8,7 +8,7 @@
 ## 01 Januar
 
 ### Titel
-Marzipan-Guglhupf
+Marzipan-Kugelhupf
 
 ### Status
 fertig
@@ -17,7 +17,7 @@ fertig
 Rührteig
 
 ### Kurzbeschreibung
-Saftiger Guglhupf, in dem Marzipan und ein winterlicher Likör für den Geschmack sorgen.
+Saftiger Gugelhupf, in dem Marzipan und ein winterlicher Likör für den Geschmack sorgen.
 
 ### Zeit
 Gesamt etwa 100 Minuten, davon 50 bis 60 Minuten im Ofen.
@@ -26,10 +26,10 @@ Gesamt etwa 100 Minuten, davon 50 bis 60 Minuten im Ofen.
 mittel
 
 ### Ergibt
-1 Guglhupf (Form mit etwa 25 cm Durchmesser), etwa 15 Stücke
+1 Gugelhupf (Form mit etwa 25 cm Durchmesser), etwa 15 Stücke
 
 ### Benötigte Geräte
-Guglhupfform (etwa 25 cm), 2 Rührschüsseln, Handrührgerät, Küchenwaage, Messbecher, scharfes Messer und Brett, Pinsel, Holzlöffel, Holzstäbchen, Kuchengitter
+Gugelhupfform (etwa 25 cm), 2 Rührschüsseln, Handrührgerät, Küchenwaage, Messbecher, scharfes Messer und Brett, Pinsel, Holzlöffel, Holzstäbchen, Kuchengitter
 
 ### Zutaten
 - 250 ml Likör (zum Beispiel Amarula, Grand Marnier, Rum oder ein anderer winterlicher Likör); enthält Alkohol
@@ -46,7 +46,7 @@ Guglhupfform (etwa 25 cm), 2 Rührschüsseln, Handrührgerät, Küchenwaage, Mes
 
 ### Schritte
 1. Hacke das Marzipan in ganz kleine Stücke. Gib es in den Likör und rühre, bis sich das Marzipan aufgelöst hat. Lass die Mischung danach beiseitestehen.
-2. Heize den Backofen vor. Fette die Guglhupfform großzügig mit weicher Butter ein und streue sie mit Mehl aus.
+2. Heize den Backofen vor. Fette die Gugelhupfform großzügig mit weicher Butter ein und streue sie mit Mehl aus.
    - Tipp: Mit einem Pinsel kommt die Butter in jede Rille.
    - Ofen: 180 °C Ober-/Unterhitze
 3. Trenne die Eier: Das Eiweiß kommt in eine saubere, fettfreie Schüssel und wird kalt gestellt, die Eigelbe in eine zweite Schüssel.
@@ -443,57 +443,66 @@ fertig
 Hefeteig
 
 ### Kurzbeschreibung
-Fladenbrote aus Hefeteig, direkt auf dem Grill gebacken, dazu ein frischer Kräuterdip.
+Weiches Zupfbrot aus Hefeteig mit Kräuterbutter und Parmesan, ein Klassiker zu Gegrilltem und Salat.
 
 ### Zeit
-Grillen: etwa 6 Minuten je Fladen.
+Im Ofen insgesamt 55 Minuten.
 
 ### Schwierigkeit
 mittel
 
 ### Ergibt
-8 Fladen mit Dip, etwa 8 Portionen
+1 Zupfbrot aus der Kastenform (30 cm)
 
 ### Benötigte Geräte
-Rührschüssel, Handrührgerät mit Knethaken, Nudelholz, Pinsel, Grill mit Rost, Grillzange oder Wender, Küchenwaage, Schüssel für den Dip
+Kastenform (ca. 30 cm), Rührschüssel, kleiner Topf oder Mikrowelle, Handrührgerät mit Knethaken oder Küchenmaschine, Nudelholz, Gabel, Messer, Küchenreibe, Knoblauchpresse, Küchenwaage, Messbecher, Alufolie
 
 ### Zutaten
 Teig:
-- 500 g Weizenmehl
-- 1 Würfel frische Hefe
-- 1½ TL Salz
-- ½ gestrichener TL Zucker
-- 1 EL Olivenöl
-- 300 ml lauwarmes Wasser
-- etwas Olivenöl zum Bestreichen
+- 500 g Weizenmehl (Type 405)
+- 21 g frische Hefe (oder 1 Päckchen Trockenhefe, 7 g)
+- 90 g Butter
+- 250 ml sehr kaltes Wasser
+- 1 TL Salz
 
-Kräuterdip:
-- 2 Töpfe Basilikum
-- etwa 16 Zweige frischer Thymian
-- 300 g Crème légère (15 % Fett)
-- etwa 4 EL Olivenöl
-- etwas Limettensaft
-- Salz und frisch gemahlener Pfeffer
+Kräuterbutter:
+- 250 g sehr weiche Butter
+- 15 g krause Petersilie
+- 1 Knoblauchzehe
+- ½ TL Salz
+- 1 Messerspitze frisch gemahlener schwarzer Pfeffer
+- 50 g Parmesan am Stück, fein gerieben
+
+Zum Einfetten: etwas Butter
 
 ### Schritte
-1. Gib das Mehl in die Rührschüssel und bröckle die Hefe darüber. Füge Salz, Zucker, Olivenöl und das lauwarme Wasser hinzu.
-   - Tipp: Das Wasser darf nur lauwarm sein. Ab etwa 40 °C stirbt die Hefe ab.
-2. Verrühre alles mit dem Knethaken kurz auf niedrigster Stufe, dann etwa 5 Minuten auf höchster Stufe zu einem glatten Teig.
-3. Decke den Teig zu und lass ihn an einem warmen Ort gehen, bis er sich sichtbar vergrößert hat.
-4. Knete den Teig auf leicht bemehlter Fläche kurz durch, forme eine Rolle und teile sie in 8 gleich große Stücke. Forme daraus Kugeln und rolle jede zu einem Fladen von etwa 10 × 15 cm aus.
-5. Lass die Fladen nochmals an einem warmen Ort gehen, bis sie sichtbar aufgegangen sind.
-6. Bereite den Grill vor.
-7. Bestreiche die Oberseite der Fladen mit Olivenöl. Lege sie mit der Ölseite auf den Grillrost und grille sie etwa 3 Minuten.
-8. Bestreiche die nun oben liegende Seite mit Olivenöl, wende die Fladen und grille sie weitere 3 Minuten.
-9. Mache den Dip: Wasche die Kräuter vorsichtig, tupfe sie trocken und hacke sie fein. Verrühre sie mit Crème légère, Olivenöl und Limettensaft. Schmecke mit Salz und Pfeffer ab.
+1. Heize den Backofen noch nicht vor. Du brauchst ihn erst später.
+   - Tipp: Am besten beginnst du damit, wenn das Brot in der Form zum zweiten Mal geht.
+2. Schmilz die 90 g Butter bei kleiner Hitze im Topf oder in der Mikrowelle. Rühre sie mit dem kalten Wasser glatt und löse die Hefe darin auf.
+   - Tipp: Das Wasser ist sehr kalt, die warme Butter macht die Mischung lauwarm. Achte darauf, dass die Hefe nicht abgelaufen ist, sonst geht der Teig nicht auf.
+3. Mische das Mehl mit dem Salz in der Rührschüssel. Gib die Butter-Hefe-Mischung dazu.
+4. Knete alles 3 bis 5 Minuten zu einem glatten Teig und forme eine Kugel.
+5. Decke den Teig ab und lass ihn bei Zimmertemperatur 30 Minuten gehen, bis er etwa doppelt so groß ist.
+6. Mach in der Zwischenzeit die Kräuterbutter: Wasche die Petersilie, tupfe sie trocken und schneide sie klein. Drücke den Knoblauch durch die Presse. Vermenge die weiche Butter mit Petersilie, Knoblauch, Salz und Pfeffer mit einer Gabel.
+   - Tipp: Frische Petersilie gibt mehr Geschmack als tiefgekühlte.
+7. Rolle den Teig auf bemehlter Fläche zu einer Platte von etwa 30 × 45 cm aus. Verstreiche die Kräuterbutter gleichmäßig darauf und reibe den Parmesan darüber.
+8. Schneide die Teigplatte quer in 5 Bahnen von etwa 6 cm Breite. Lege die Bahnen übereinander und schneide den Stapel in 6 Quadrate.
+9. Fette die Kastenform ein. Schichte die Quadrate hochkant hinein, wie Karten in einer Schachtel. Decke die Form ab und lass sie nochmals 30 Minuten gehen.
+   - Tipp: Es hilft, die Form beim Schichten aufrecht hinzustellen.
+10. Heize den Ofen vor und backe das Brot 35 Minuten. Decke es dann mit Alufolie ab und backe es weitere 20 Minuten.
+   - Ofen: 180 °C Ober-/Unterhitze, zweite Schiene von unten, insgesamt 55 Minuten
+11. Lass das Brot in der Form auskühlen und stürze es dann.
 
 ### Backtipps
-- Die Fladen nicht zu dick ausrollen.
+- Auf das Haltbarkeitsdatum der Hefe achten.
+- Würziger wird es mit frischer statt tiefgekühlter Petersilie.
+- Parmesan: je nach Geschmack eine milde oder eine herzhafte Sorte nehmen.
+- Die Knoblauchzehe sollte fest und frisch sein.
 
 ### Geschmack variieren
-- Vor dem Grillen füllen: Schafskäse oder Parmesan auf eine Hälfte des Fladens legen, zusammenklappen und nochmals ausrollen.
-- Nach dem Grillen aufschneiden und füllen, zum Beispiel mit Manchego und Parmaschinken.
-- Ohne Grill: in einer Pfanne auf dem Herd ohne Deckel backen.
+- Andere Kräuter: Schnittlauch, Kerbel oder Wildkräuter.
+- Andere Butter: Tomatenbutter oder Bärlauchbutter.
+- Zusätze nach Geschmack: getrocknete Tomaten oder Oliven.
 
 ## 08 August
 
@@ -571,66 +580,61 @@ Zwetschgendatschi
 ### Status
 fertig
 
-### Grundteig
-Hefeteig
-
 ### Kurzbeschreibung
-Kleine Hefefladen mit saftigen Zwetschgen und knusprigen Streuseln.
+Saftiger Zwetschgenkuchen mit knusprigem Streuselboden und Streuseln obendrauf, ganz ohne Hefeteig.
 
 ### Zeit
-20 Minuten im Ofen, dazu Gehzeiten.
+Keine Gehzeit.
 
 ### Schwierigkeit
-mittel
+leicht
 
 ### Ergibt
-8 Stück (Fladen mit etwa 12 cm Durchmesser)
+1 Kuchen aus der Springform (24 cm), 12 Stücke
 
 ### Benötigte Geräte
-Backblech, Backpapier, Rührschüssel, Handrührgerät mit Knethaken und Rührstäben, kleiner Topf, Nudelholz, scharfes Messer, Kuchengitter
+Springform (24 cm), Backpapier, Rührschüssel, Handrührgerät mit Knethaken oder Handmixer, große Pfanne, Kochlöffel, Esslöffel oder kleiner Teigroller, kleines Messer, Pinsel oder Butterpapier zum Einfetten des Rands, Küchenwaage, Messlöffel
 
 ### Zutaten
-Hefeteig:
-- 150 ml Milch
-- 50 g Butter oder Margarine
-- 350 g Weizenmehl
-- 1 Päckchen Trockenhefe
-- 50 g Zucker
-- 1 Ei (Größe M)
+Streusel (für Boden und obere Schicht, eine Masse):
+- 300 g Weizenmehl (Type 405)
+- 150 g kalte Butter (richtige Butter, keine streichzarte Sorte, keine Margarine)
+- 150 g Zucker
 
 Belag:
-- 800 g Zwetschgen oder Pflaumen
-
-Streusel:
-- 100 g Weizenmehl
-- 50 g Zucker
+- 800 g Zwetschgen
+- 1 TL Butter
+- 6 EL Zucker
+- 2 EL Speisestärke
 - 1 Päckchen Vanillezucker
-- 75 g weiche Butter oder Margarine
+
+Zum Einfetten des Formrands: etwas Butter
 
 ### Schritte
-1. Erwärme die Milch und lass die Butter darin schmelzen.
-   - Tipp: Die Milch darf nur lauwarm sein. Ab etwa 40 °C stirbt die Hefe ab.
-2. Mische das Mehl mit der Trockenhefe. Gib Zucker, Ei und die Milch mit Butter dazu und verknete alles mit dem Knethaken etwa 5 Minuten zu einem glatten Teig.
-3. Decke den Teig zu und lass ihn an einem warmen Ort gehen, bis er sichtbar größer ist.
-4. Lege das Backblech mit Backpapier aus und heize den Ofen vor.
-   - Ofen: 180 °C Ober-/Unterhitze (160 °C Heißluft)
-5. Wasche die Zwetschgen, halbiere sie und entferne die Steine. Schneide die Hälften längs ein.
-6. Mache die Streusel: Verarbeite Mehl, Zucker, Vanillezucker und weiche Butter mit den Rührstäben zu Streuseln.
-7. Knete den Teig kurz durch, teile ihn in 8 gleich große Portionen und forme Kugeln. Rolle sie zu Fladen mit etwa 12 cm Durchmesser aus und lege sie auf das Blech.
-8. Verteile die Zwetschgen mit der Schnittseite nach oben auf den Fladen. Lass die Fladen noch etwa 15 Minuten an einem warmen Ort gehen.
-9. Verteile die Streusel darauf und backe die Fladen.
-   - Ofen: mittlere Schiene, etwa 20 Minuten
-10. Ziehe die Fladen mit dem Backpapier auf ein Kuchengitter. Serviere sie lauwarm oder abgekühlt.
+1. Heize den Backofen vor. Lege den Boden der Springform mit Backpapier aus und fette den Rand leicht mit Butter ein.
+   - Ofen: 180 °C Ober-/Unterhitze
+2. Gib Mehl, kalte Butter und Zucker in die Schüssel und verarbeite alles mit dem Handmixer oder Knethaken zu groben Krümeln. Drücke die Masse mit der Hand kurz zusammen und stelle sie kalt.
+   - Tipp: Die Streuselmasse hält sich einen Tag im Kühlschrank. Du kannst sie also schon am Vortag machen.
+3. Wasche die Zwetschgen, schneide sie auf, nimm die Steine heraus und halbiere oder viertele sie.
+4. Schmilz die Butter in der großen Pfanne bei mittlerer Hitze. Gib die Zwetschgen hinein, streue 6 EL Zucker darüber und rühre, bis sich der Zucker aufgelöst hat. Die Zwetschgen sollen nicht braun werden.
+5. Rühre die Speisestärke unter und lass alles bei niedriger Hitze mindestens 2 Minuten leicht köcheln, bis der Saft dicklich ist.
+   - Tipp: Sind die Zwetschgen sehr wässrig, nimm 1 EL Speisestärke mehr.
+6. Gib etwa zwei Drittel der Streuselmasse in die Springform und drücke sie mit einem Esslöffel oder kleinen Teigroller fest und gleichmäßig an, ohne Lücken.
+7. Verteile die Zwetschgen mit dem Saft auf dem Boden und streue den Vanillezucker darüber.
+   - Tipp: Möchtest du den Kuchen erst am nächsten Tag servieren, streue vor den Zwetschgen ein Päckchen Sahnesteif auf den Boden. Es bindet die Feuchtigkeit.
+8. Forme die restlichen Streusel zwischen den Händen zu Krümeln und verteile sie auf den Zwetschgen. Die Größe der Streusel ist egal.
+9. Backe den Kuchen auf der mittleren Schiene.
+   - Ofen: 180 °C Ober-/Unterhitze, mittlere Schiene, 45 Minuten
+10. Serviere den Kuchen lauwarm, nach Wunsch mit frisch geschlagener Sahne.
 
 ### Backtipps
-- Hefeteig nicht zu warm stellen.
+- Nimm echte Butter und halte sie kalt, dann werden die Streusel schön krümelig.
+- Der Zucker bindet die Streusel und sollte nicht weggelassen werden.
+- Tiefgekühlte Zwetschgen gehen auch, sie müssen aber gut aufgetaut und abgetropft sein.
+- In der Springform lässt sich der Kuchen leichter schneiden als in einer flachen Tarteform.
 
 ### Geschmack variieren
-- Mit Zimt-Zucker und geschlagener Sahne oder einer Kugel Vanilleeis servieren.
-- Statt Zwetschgen geht auch anderes Obst, zum Beispiel dünne Apfelspalten.
-
-### Haltbarkeit & Aufbewahren
-- Der Datschi lässt sich gut einfrieren.
+- Andere Früchte: Apfel, Birne, Kirschen oder Rhabarber, je nach Saison.
 
 ## 10 Oktober
 
@@ -825,7 +829,7 @@ Grundteig
 4. Kurz durchkneten, dann weiterverarbeiten.
 
 ### Kommt vor in
-April, Juli, September
+April, Juli
 
 ### Illustration
 g-hefeteig.jpg
