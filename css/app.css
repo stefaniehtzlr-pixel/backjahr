@@ -257,6 +257,11 @@ h1[tabindex="-1"]:focus { outline: none; }
 .kartenbild { margin: 0 0 12px; box-shadow: none; }
 .rezeptbild img, .kartenbild img { display: block; width: 100%; height: min(70vh, 640px); object-fit: contain; }
 .kartenbild img { height: min(38vh, 380px); }
+/* Querformat: Bilder flacher, damit Knopf und Bild ganz sichtbar bleiben */
+@media (orientation: landscape) {
+  .rezeptbild img { height: 44vh; }
+  .kartenbild img { height: 24vh; }
+}
 .monats-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
 .monats-links a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border-radius: var(--radius-pill); background: var(--oat); text-decoration: none; font-weight: 600; }
 
