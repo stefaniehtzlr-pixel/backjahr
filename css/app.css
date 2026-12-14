@@ -246,6 +246,8 @@ a { color: inherit; }
 .ablauf li::before { content: counter(ablauf, decimal-leading-zero); font-family: var(--schrift-titel); font-weight: 700; font-size: 1.75rem; line-height: 1; color: var(--tangerine); }
 .erklaerbild { margin: 40px calc(-1 * clamp(0px, 2vw, 16px)) 0; background: var(--warmwhite); border-radius: var(--radius-karte); box-shadow: var(--schatten); overflow: hidden; }
 .erklaerbild img { display: block; width: 100%; height: auto; }
+.rezeptbild { margin: 28px 0 0; border-radius: var(--radius-karte); overflow: hidden; box-shadow: var(--schatten); aspect-ratio: 968 / 724; background: var(--oat); }
+.rezeptbild img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .monats-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
 .monats-links a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border-radius: var(--radius-pill); background: var(--oat); text-decoration: none; font-weight: 600; }
 

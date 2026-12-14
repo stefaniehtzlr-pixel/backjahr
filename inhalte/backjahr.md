@@ -3,7 +3,7 @@
 <!-- Diese Datei liest die App. Kleine Korrekturen dürfen hier direkt gemacht werden.
      Aufbau: „## 01 Januar“ = Rezept, „## Grundlage: …“ = Grundlage, „## Widmung“ = Widmungstext.
      Unter jedem Abschnitt stehen Felder als „### Feldname“.
-     Erzeugt am 06.12.2026 aus material/inhalte/ mit werkzeuge/inhalte-uebertragen.js. -->
+     Erzeugt am 14.12.2026 aus material/inhalte/ mit werkzeuge/inhalte-uebertragen.js. -->
 
 ## 01 Januar
 
@@ -308,6 +308,9 @@ fertig
 
 ### Grundteig
 Rührteig
+
+### Illustration
+mai-orangenkuchen.jpg
 
 ### Kurzbeschreibung
 Saftiger Rührkuchen mit Orange, der nach dem Backen mit Orangensirup getränkt wird.

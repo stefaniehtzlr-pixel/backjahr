@@ -131,6 +131,7 @@ function uebertrageRezepte(text) {
       if (name === 'Kurzbeschreibung') {
         out.push('### Status', st, '');
         if (GRUNDTEIG_VON[monat]) out.push('### Grundteig', GRUNDTEIG_VON[monat], '');
+        if (REZEPTBILD[monat]) out.push('### Illustration', REZEPTBILD[monat], '');
       }
       const inhalt = ausgabe[name];
       const hatInhalt = inhalt.some(z => z.trim() !== '');
@@ -144,6 +145,9 @@ function uebertrageRezepte(text) {
   }
   return out;
 }
+
+// Einzelbild im Rezept-Überblick (Datei in illustrationen/). Steffi, 14.12.2026
+const REZEPTBILD = { 'Mai': 'mai-orangenkuchen.jpg' };
 
 // ---------- Grundlagen ----------
 const GRUNDTEIG_VON = {}; // Monat -> Grundteig (aus der Grundlagen-Datei)

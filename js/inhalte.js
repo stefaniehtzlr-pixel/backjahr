@@ -89,6 +89,7 @@ const Inhalte = (() => {
       titel: text(f['Titel'] || []),
       status: text(f['Status'] || []) || 'fertig',
       grundteig: text(f['Grundteig'] || []),
+      illustration: text(f['Illustration'] || []),
       kurzbeschreibung: text(f['Kurzbeschreibung'] || []),
       zeit: text(f['Zeit'] || []),
       schwierigkeit: text(f['Schwierigkeit'] || []),
