@@ -166,11 +166,12 @@
     const folgt = rezept.status !== 'fertig';
     const karte = h('section', { class: 'monatskarte', 'data-akzent': akzent(+rezept.nr), 'aria-labelledby': 'karte-titel' },
       folgt ? null : bild(rezept, 'kartenbild'),
+      h('div', { class: 'karte-text' },
       h('span', { class: 'etikett markierung' }, vorJahr ? T.erstesRezept : rezept.monat),
       vorJahr ? h('span', { class: 'etikett' }, rezept.monat) : null,
       nummernTitel('h2', 'titel', rezept.nr, folgt ? T.rezeptFolgt : rezept.titel, 'karte-titel'),
       !folgt && rezept.kurzbeschreibung ? h('p', { class: 'nebentext' }, rezept.kurzbeschreibung) : null,
-      h('a', { class: 'knopf knopf-haupt', href: `#/rezept/${rezept.nr}` }, T.zumRezept, symbol('rechts')));
+      h('a', { class: 'knopf knopf-haupt', href: `#/rezept/${rezept.nr}` }, T.zumRezept, symbol('rechts'))));
 
     const kacheln = h('ul', { class: 'kacheln' }, daten.rezepte.map(r => {
       const gebacken = Speicher.istGebacken(r.nr);
@@ -252,8 +253,7 @@
       r.kurzbeschreibung ? h('p', { class: 'kurzbeschreibung' }, r.kurzbeschreibung) : null,
       r.fehlt.length ? h('p', { class: 'hinweis-fehler', role: 'status' }, T.fehler) : null,
       gebackenZeile,
-      bild(r, 'rezeptbild'),
-      eckdaten,
+      h('div', { class: r.illustration ? 'bild-daten' : null }, bild(r, 'rezeptbild'), eckdaten),
       h('div', { class: 'ueberblick-raster' },
         h('div', { class: 'teil-info' },
           r.geraete.length ? h('section', { class: 'abschnitt' }, h('h2', { class: 'etikett' }, T.duBrauchst),

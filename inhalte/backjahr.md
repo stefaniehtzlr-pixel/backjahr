@@ -677,6 +677,9 @@ fertig
 ### Kurzbeschreibung
 Herzhafter Kuchen mit Zwiebeln und Schinken auf einem Quark-Öl-Teig, ganz ohne Hefe.
 
+### Zeit
+60 Minuten
+
 ### Schwierigkeit
 mittel
 
@@ -805,6 +808,9 @@ Etwa 60 Minuten Arbeitszeit plus etwa 10 Minuten Backzeit je Blech; dazu 40 Minu
 
 ### Schwierigkeit
 leicht
+
+### Ergibt
+Ungefähr 30 Törtchen
 
 ### Benötigte Geräte
 Küchenwaage, Sieb, Arbeitsfläche, Frischhaltefolie, Nudelholz, runder Ausstecher (4 cm Durchmesser), Backbleche, Backpapier, Kuchengitter, Teelöffel oder Messer zum Füllen, kleiner Topf oder Schüssel für die Glasur

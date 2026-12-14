@@ -121,8 +121,9 @@ h1[tabindex="-1"]:focus { outline: none; }
 .herz { color: var(--tangerine); }
 .monatskarte {
   background: var(--warmwhite); border-radius: var(--radius-karte); box-shadow: var(--schatten);
-  padding: clamp(28px, 5vw, 48px); display: grid; gap: 14px;
+  overflow: hidden; display: grid;
 }
+.karte-text { display: grid; gap: 14px; align-content: center; padding: clamp(20px, 3vw, 36px); }
 .monatskarte .titel { margin-top: 2px; }
 .monatskarte .knopf { justify-self: start; margin-top: 12px; }
 .markierung { display: inline-flex; align-items: center; gap: 8px; }
@@ -253,14 +254,20 @@ h1[tabindex="-1"]:focus { outline: none; }
 .ablauf li::before { content: counter(ablauf, decimal-leading-zero); font-family: var(--schrift-titel); font-weight: 700; font-size: 1.75rem; line-height: 1; color: var(--tangerine); }
 .erklaerbild { margin: 40px calc(-1 * clamp(0px, 2vw, 16px)) 0; background: var(--warmwhite); border-radius: var(--radius-karte); box-shadow: var(--schatten); overflow: hidden; }
 .erklaerbild img { display: block; width: 100%; height: auto; }
-.rezeptbild, .kartenbild { margin: 28px 0 0; border-radius: var(--radius-karte); overflow: hidden; background: #fff; box-shadow: var(--schatten); }
-.kartenbild { margin: 0 0 12px; box-shadow: none; }
-.rezeptbild img, .kartenbild img { display: block; width: 100%; height: min(70vh, 640px); object-fit: contain; }
-.kartenbild img { height: min(38vh, 380px); }
-/* Querformat: Bilder flacher, damit Knopf und Bild ganz sichtbar bleiben */
-@media (orientation: landscape) {
-  .rezeptbild img { height: 44vh; }
-  .kartenbild img { height: 24vh; }
+/* Monatsbilder: quadratisch, füllen die Fläche ganz; daneben Eckdaten bzw. Titel */
+.rezeptbild, .kartenbild { margin: 0; aspect-ratio: 1; overflow: hidden; background: var(--oat); }
+.rezeptbild { border-radius: var(--radius-karte); }
+.rezeptbild img, .kartenbild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bild-daten { display: grid; gap: 24px; margin-top: 28px; }
+.bild-daten .eckdaten { margin: 0; align-content: center; }
+@media (min-width: 640px) {
+  .bild-daten { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .monatskarte:has(.kartenbild) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .bild-daten .eckdaten { grid-template-columns: 1fr; grid-auto-rows: max-content; gap: 4px; }
+  .bild-daten .eckdaten dd + dt { margin-top: 14px; }
+}
+@media (min-width: 640px) and (orientation: landscape) {
+  .bild-daten { grid-template-columns: min(46vh, 420px) minmax(0, 1fr); }
 }
 .monats-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
 .monats-links a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border-radius: var(--radius-pill); background: var(--oat); text-decoration: none; font-weight: 600; }
