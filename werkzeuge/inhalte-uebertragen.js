@@ -146,8 +146,19 @@ function uebertrageRezepte(text) {
   return out;
 }
 
-// Einzelbild im Rezept-Überblick (Datei in illustrationen/). Steffi, 14.12.2026
+// Einzelbild je Rezept (Datei in illustrationen/). Steffi, 14.12.2026
 const REZEPTBILD = { 'Mai': 'mai-orangenkuchen.jpg' };
+
+// ---------- Widmung ----------
+// Abschnitt „## Widmung“ aus einer der beiden Inhaltsdateien, wörtlich.
+function uebertrageWidmung(...texte) {
+  for (const text of texte) {
+    const w = abschnitte(text.replace(/\r\n/g, '\n').split('\n'), '##').find(a => /^Widmung/.test(a.kopf));
+    const zeilen = w ? w.zeilen.filter(z => z.trim() && !z.includes(ZU_PRUEFEN)) : [];
+    if (zeilen.length) return ['## Widmung', '', ...zeilen, ''];
+  }
+  return [];
+}
 
 // ---------- Grundlagen ----------
 const GRUNDTEIG_VON = {}; // Monat -> Grundteig (aus der Grundlagen-Datei)
@@ -236,6 +247,8 @@ const heute = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2
 const grundlagen = uebertrageGrundlagen(fs.readFileSync(QUELLE_GRUNDLAGEN, 'utf8')); // zuerst: liefert Grundteig je Monat
 const rezepte = uebertrageRezepte(fs.readFileSync(QUELLE_REZEPTE, 'utf8'));
 
+const widmung = uebertrageWidmung(fs.readFileSync(QUELLE_REZEPTE, 'utf8'), fs.readFileSync(QUELLE_GRUNDLAGEN, 'utf8'));
+
 const kopf = [
   '# Backjahr 2027 – Inhalte der App',
   '',
@@ -246,7 +259,7 @@ const kopf = [
   '',
 ];
 fs.mkdirSync(path.dirname(ZIEL), { recursive: true });
-fs.writeFileSync(ZIEL, [...kopf, ...rezepte, ...grundlagen].join('\n').replace(/\n{3,}/g, '\n\n'), 'utf8');
+fs.writeFileSync(ZIEL, [...kopf, ...widmung, ...rezepte, ...grundlagen].join('\n').replace(/\n{3,}/g, '\n\n'), 'utf8');
 
 // Prüfliste
 const p = [
@@ -256,7 +269,7 @@ const p = [
   'Was bei der Übertragung nach inhalte/backjahr.md weggelassen wurde oder offen ist. Klären in der Inhaltsdatei, dann „Inhalte aktualisieren“.',
   '',
   '## Allgemein',
-  '- Widmung: fehlt noch (Willkommensseite zeigt nur App-Name und Knopf).',
+  widmung.length ? '- Widmung: übernommen.' : '- Widmung: fehlt noch (Willkommensseite zeigt einen neutralen Platzhalter).',
   '- Grundlagen-Übersicht (S6): SPEC nennt einen Einleitungssatz; der Text fehlt in der Inhaltsdatei, wird ausgeblendet.',
   "- „So geht's“-Verweise aus Schritten auf Grundtechniken (Phase 3): in der Inhaltsdatei noch nicht festgelegt.",
   '',

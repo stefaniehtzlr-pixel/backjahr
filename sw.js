@@ -3,7 +3,7 @@
 // ohne Netz aus dem Speicher. Schriften und Bilder: direkt aus dem Speicher.
 // Bei neuen Bildern oder Schriften: Liste unten ergänzen und VERSION erhöhen.
 'use strict';
-const VERSION = 'backjahr-4';
+const VERSION = 'backjahr-5';
 const DATEIEN = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/inhalte.js', 'js/speicher.js', 'js/app.js', 'inhalte/backjahr.md',

@@ -33,6 +33,8 @@
     fehler: 'Bei diesem Rezept fehlt noch etwas. Steffi kümmert sich darum.',
     schliessen: 'Schließen', widmung: 'Widmung', start: 'Start',
     installTipp: 'Tipp: Über „Zum Startbildschirm hinzufügen“ hast du dein Backjahr immer griffbereit.',
+    // Nur solange „## Widmung“ in der Inhaltsdatei fehlt
+    widmungPlatzhalter: 'Ein Jahr voller Backen liegt vor dir. Viel Freude damit.',
     zeit: 'Zeit', schwierigkeit: 'Schwierigkeit', ergibt: 'Ergibt',
   };
 
@@ -48,6 +50,12 @@
     thermometer: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M10 14.8V5a2 2 0 1 1 4 0v9.8a3.5 3.5 0 1 1-4 0z"/><path d="M12 9v7.5M16.5 6h2M16.5 9h2M16.5 12h2"/></svg>',
   };
   const zweistellig = z => String(z).padStart(2, '0');
+
+  // Monatsfarbe: Jan–Feb burgundy, März–Mai matcha, Juni–Sep tangerine (nur Grafik), Okt–Dez burgundy
+  const akzent = nr => (nr <= 2 || nr >= 10 ? 'burgundy' : nr <= 5 ? 'matcha' : 'tangerine');
+  const bild = (r, klasse) => r.illustration ? h('figure', { class: klasse },
+    h('img', { src: `illustrationen/${r.illustration}`, alt: r.titel,
+      onerror: e => { e.target.closest('figure').remove(); } })) : null;
 
   // Titel mit großer Nummer: „03 / Rüblikuchen“
   function nummernTitel(tag, klasse, nummer, titel, id) {
@@ -120,7 +128,7 @@
     return [
       h('span', { class: 'zeichen', svg: S.herz }),
       h('h1', { class: 'titel-gross' }, T.appName),
-      daten.widmung ? h('p', { class: 'widmung' }, daten.widmung) : null,
+      h('p', { class: 'widmung' }, daten.widmung || T.widmungPlatzhalter),
     ];
   }
   function s1() {
@@ -156,7 +164,8 @@
   function s2() {
     const { rezept, vorJahr } = vorderesRezept();
     const folgt = rezept.status !== 'fertig';
-    const karte = h('section', { class: 'monatskarte', 'aria-labelledby': 'karte-titel' },
+    const karte = h('section', { class: 'monatskarte', 'data-akzent': akzent(+rezept.nr), 'aria-labelledby': 'karte-titel' },
+      folgt ? null : bild(rezept, 'kartenbild'),
       h('span', { class: 'etikett markierung' }, vorJahr ? T.erstesRezept : rezept.monat),
       vorJahr ? h('span', { class: 'etikett' }, rezept.monat) : null,
       nummernTitel('h2', 'titel', rezept.nr, folgt ? T.rezeptFolgt : rezept.titel, 'karte-titel'),
@@ -165,7 +174,7 @@
 
     const kacheln = h('ul', { class: 'kacheln' }, daten.rezepte.map(r => {
       const gebacken = Speicher.istGebacken(r.nr);
-      return h('li', {}, h('a', { class: 'kachel' + (r === rezept ? ' ist-vorn' : ''), href: `#/rezept/${r.nr}` },
+      return h('li', {}, h('a', { class: 'kachel' + (r === rezept ? ' ist-vorn' : ''), 'data-akzent': akzent(+r.nr), href: `#/rezept/${r.nr}` },
         h('span', { class: 'kachel-monat' }, h('span', { class: 'kachel-nr' }, r.nr), r.monat),
         h('span', { class: 'kachel-titel' }, r.status === 'fertig' ? r.titel : T.rezeptFolgt),
         gebacken ? h('span', { class: 'kachel-haken', 'aria-label': T.gebacken, svg: S.haken }) : null));
@@ -238,14 +247,12 @@
       r.haltbarkeit.length ? hilfe(T.haltbarkeit, bloeckeAlsDom(r.haltbarkeit)) : null,
     ].filter(Boolean);
 
-    zeige(h('div', { class: 'seite' }, kopf,
+    zeige(h('div', { class: 'seite', 'data-akzent': akzent(+r.nr) }, kopf,
       nummernTitel('h1', 'titel', r.nr, r.titel),
       r.kurzbeschreibung ? h('p', { class: 'kurzbeschreibung' }, r.kurzbeschreibung) : null,
       r.fehlt.length ? h('p', { class: 'hinweis-fehler', role: 'status' }, T.fehler) : null,
       gebackenZeile,
-      r.illustration ? h('figure', { class: 'rezeptbild' },
-        h('img', { src: `illustrationen/${r.illustration}`, alt: r.titel, loading: 'lazy',
-          onerror: e => { e.target.closest('figure').remove(); } })) : null,
+      bild(r, 'rezeptbild'),
       eckdaten,
       h('div', { class: 'ueberblick-raster' },
         h('div', { class: 'teil-info' },
@@ -276,7 +283,7 @@
     const zurueck = () => { location.hash = n === 1 ? `#/rezept/${nr}` : `#/rezept/${nr}/schritt/${n - 1}`; };
     const weiter = () => { location.hash = n === m ? `#/rezept/${nr}/fertig` : `#/rezept/${nr}/schritt/${n + 1}`; };
 
-    const seite = h('div', { class: 'schritt-seite' },
+    const seite = h('div', { class: 'schritt-seite', 'data-akzent': akzent(+r.nr) },
       h('header', { class: 'schritt-kopf' },
         h('a', { class: 'symbol-knopf', href: `#/rezept/${nr}`, 'aria-label': T.schliessen, svg: S.kreuz }),
         h('span', { class: 'etikett' }, `${r.monat} · ${r.titel}`)),
@@ -314,7 +321,7 @@
   function s5(nr) {
     const r = rezeptNach(nr);
     if (!r || r.status !== 'fertig') return nichtGefunden();
-    zeige(h('div', { class: 'seite' },
+    zeige(h('div', { class: 'seite', 'data-akzent': akzent(+r.nr) },
       h('div', { class: 'fertig' },
         h('span', { class: 'etikett' }, r.monat),
         h('h1', { class: 'titel-gross' }, T.geschafft),
