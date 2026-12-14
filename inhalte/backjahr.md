@@ -75,19 +75,25 @@ Gugelhupfform (etwa 25 cm), 2 Rührschüsseln, Handrührgerät, Küchenwaage, Me
 1. Hacke das Marzipan in ganz kleine Stücke. Gib es in den Likör und rühre, bis sich das Marzipan aufgelöst hat. Lass die Mischung danach beiseitestehen.
    - Tipp: Je kleiner das Marzipan gehackt ist, desto leichter löst es sich auf.
 2. Heize den Backofen vor. Fette die Gugelhupfform großzügig mit weicher Butter ein und streue sie mit Mehl aus.
+   - So geht's: Backform vorbereiten
    - Tipp: Mit einem Pinsel kommt die Butter in jede Rille.
    - Ofen: 180 °C Ober-/Unterhitze
 3. Trenne die Eier: Das Eiweiß kommt in eine saubere, fettfreie Schüssel und wird kalt gestellt, die Eigelbe in eine zweite Schüssel.
+   - So geht's: Eier trennen
    - Tipp: Schlage das Ei an der Kante auf und lass das Eigelb zwischen den Schalenhälften hin- und hergleiten, während das Eiweiß in die Schüssel läuft. Es darf kein Eigelb ins Eiweiß kommen, sonst wird es nicht steif.
 4. Schlage die Eigelbe mit dem Puderzucker etwa 2 Minuten schaumig.
+   - So geht's: Rührteig
 5. Gib das Öl und die Likör-Marzipan-Mischung dazu und rühre kurz unter.
 6. Mische in einer zweiten Schüssel Mehl, Speisestärke und Backpulver. Rühre die Mischung nur 20 bis 30 Sekunden unter den Teig.
    - Tipp: Nicht länger rühren als nötig, sonst wird der Kuchen zäh.
 7. Schlage das Eiweiß mit der Prise Salz steif.
+   - So geht's: Eischnee schlagen und unterheben
    - Tipp: Schüssel und Rührstäbe müssen ganz fettfrei sein. Das Eiweiß ist steif, wenn ein Messerschnitt sichtbar bleibt.
 8. Hebe den Eischnee mit einem Holzlöffel vorsichtig unter den Teig.
+   - So geht's: Eischnee schlagen und unterheben
    - Tipp: Heben heißt: von unten nach oben wenden, nicht kräftig rühren.
 9. Fülle den Teig in die Form und backe den Kuchen. Mach nach etwa 50 Minuten die Stäbchenprobe.
+   - So geht's: Garprobe (Stäbchenprobe)
    - Ofen: 180 °C Ober-/Unterhitze, 2. Schiene von unten, 50 bis 60 Minuten
    - Tipp: Stich ein Holzstäbchen an der dicksten Stelle ein. Ist es trocken und ohne Teig, ist der Kuchen fertig.
 10. Lass den Kuchen mindestens 30 Minuten in der Form auskühlen. Stürze ihn dann auf ein Gitter und bestäube ihn nach Belieben mit Puderzucker.
@@ -153,8 +159,10 @@ Füllung:
 
 ### Schritte
 1. Heize den Backofen vor und lege den Boden der Springform (26 cm) mit Backpapier aus.
+   - So geht's: Backform vorbereiten
    - Ofen: 200 °C Ober-/Unterhitze (180 °C Umluft)
 2. Mische Mehl, Zucker, Vanillezucker und Salz in einer Schüssel. Gib die weiche Butter dazu und verknete alles zu einem Teig.
+   - So geht's: Mürbeteig
    - Tipp: Knete nur so lange, bis alles verbunden ist. Zu langes Kneten macht die Butter weich, der Teig klebt.
 3. Drücke den Teig als Boden in die Springform. Ziehe keinen Rand hoch. Steche den Boden mehrmals mit einer Gabel ein.
    - Tipp: Möchtest du einen Käsekuchen mit Rand, nimm die doppelte Menge Mürbeteig. Die Füllung brauchst du nicht zu verdoppeln.
@@ -235,18 +243,23 @@ Frosting und Deko:
 
 ### Schritte
 1. Heize den Backofen vor. Fette die Springform mit Butter ein und bestäube sie mit Mehl.
+   - So geht's: Backform vorbereiten
    - Ofen: 180 °C Ober-/Unterhitze (160 °C Heißluft)
 2. Wasche die Möhren, schäle sie, schneide die Enden ab und raspele sie fein.
    - Tipp: Frische Möhren sind saftiger als fertig geriebene. Für mehr Biss darfst du gröber raspeln.
 3. Wasche die Orange heiß ab und reibe sie trocken. Reibe die Schale fein ab und presse die Orange aus.
    - Tipp: Reibe nur die orange Schicht ab. Das Weiße darunter schmeckt herb.
 4. Trenne die Eier. Schlage das Eiweiß mit dem Salz im hohen Becher sehr steif und stelle es kalt.
+   - So geht's: Eier trennen
    - Tipp: Schüssel und Rührstäbe müssen fettfrei sein. Es darf kein Eigelb ins Eiweiß kommen. Steif ist es, wenn ein Messerschnitt sichtbar bleibt.
 5. Schlage Eigelbe, braunen Zucker, Zucker und Vanillezucker 3 bis 5 Minuten cremig. Rühre dann die weiche Butter unter.
+   - So geht's: Rührteig
 6. Mische Nüsse, Mehl und Backpulver. Rühre die Mischung höchstens 30 Sekunden unter den Teig.
 7. Rühre Möhrenraspel, Orangenschale und 3 EL Orangensaft unter. Hebe zum Schluss den Eischnee vorsichtig unter.
+   - So geht's: Eischnee schlagen und unterheben
    - Tipp: Heben heißt: von unten nach oben wenden, nicht kräftig rühren.
 8. Fülle den Teig in die Form, streiche ihn glatt und backe den Kuchen. Mach am Ende die Stäbchenprobe.
+   - So geht's: Garprobe (Stäbchenprobe)
    - Ofen: 180 °C Ober-/Unterhitze, mittlere Schiene, 40 bis 45 Minuten
    - Tipp: Ist das Holzstäbchen trocken, ist der Kuchen fertig.
 9. Nimm den Kuchen aus dem Ofen. Steche mit einem Holzstäbchen Löcher hinein und träufle etwa 3 EL Orangensaft darüber. Lass ihn 15 Minuten in der Form ausdampfen, löse ihn dann und lass ihn auf einem Gitter vollständig auskühlen.
@@ -318,6 +331,7 @@ Rührschüssel, Handrührgerät mit Knethaken, kleiner Topf, Backblech, Backpapi
 1. Erwärme die Milch und lass die Butter darin schmelzen.
    - Tipp: Die Milch darf nur lauwarm sein. Ab etwa 40 °C stirbt die Hefe ab und der Teig geht nicht auf.
 2. Gib das Mehl in die Rührschüssel und mische die Trockenhefe gut unter. Füge Zucker, Vanillezucker, Zitronenschale, das Eiweiß und die warme Milch mit Butter hinzu.
+   - So geht's: Hefeteig
 3. Verknete alles mit dem Knethaken etwa 5 Minuten, erst auf niedrigster, dann auf höchster Stufe, zu einem glatten Teig.
 4. Decke den Teig zu und lass ihn an einem warmen Ort gehen, bis er sichtbar größer geworden ist.
    - Tipp: Schneller geht es in der Mikrowelle: Schüssel mit feuchtem Tuch zugedeckt 5 Minuten auf 80 bis 90 Watt, dann 5 Minuten ruhen lassen. Bei Zimmertemperatur dauert es länger.
@@ -393,9 +407,11 @@ Teig:
 
 ### Schritte
 1. Heize den Backofen vor und fette den Boden der Springform ein.
+   - So geht's: Backform vorbereiten
    - Ofen: 180 °C Ober-/Unterhitze (160 °C Heißluft)
 2. Koche Orangensaft, Zucker und Orangenschale etwa 5 Minuten auf und stelle den Sirup dann beiseite.
 3. Gib Mehl, Backpulver, Zucker, Vanillezucker, Orangenschale, Eier, weiche Butter und Buttermilch in eine Schüssel. Rühre alles etwa 2 Minuten mit dem Handrührgerät zu einem glatten Teig.
+   - So geht's: Rührteig
    - Tipp: Das ist ein All-in-Teig: Alles kommt auf einmal in die Schüssel. Die Butter muss dafür weich sein.
 4. Hebe das Orangeat unter den Teig.
    - Tipp: Orangeat ist kandierte Orangenschale und liegt im Supermarkt im Backregal.
@@ -464,8 +480,10 @@ Belag und Guss:
 
 ### Schritte
 1. Bereite das Obst vor (Hinweise unter „Geschmack variieren“) und lass es gut abtropfen. Fette das Backblech ein und heize den Backofen vor.
+   - So geht's: Backform vorbereiten
    - Ofen: 180 °C Ober-/Unterhitze (160 °C Heißluft)
 2. Schlage die weiche Butter mit dem Handrührgerät cremig.
+   - So geht's: Rührteig
 3. Rühre nach und nach Zucker, Vanillezucker und Zitronenschale unter, bis die Masse gut verbunden ist.
 4. Gib die Eier einzeln dazu und rühre jedes etwa 30 Sekunden auf höchster Stufe unter.
    - Tipp: Sind die Zutaten zu kalt, sieht die Masse geronnen aus. Das ist nicht schlimm; beim Weiterrühren wird sie wieder glatt.
@@ -547,12 +565,14 @@ Zum Einfetten: etwas Butter
    - Tipp: Das Wasser ist sehr kalt, die warme Butter macht die Mischung lauwarm. Achte darauf, dass die Hefe nicht abgelaufen ist, sonst geht der Teig nicht auf.
 3. Mische das Mehl mit dem Salz in der Rührschüssel. Gib die Butter-Hefe-Mischung dazu.
 4. Knete alles 3 bis 5 Minuten zu einem glatten Teig und forme eine Kugel.
+   - So geht's: Hefeteig
 5. Decke den Teig ab und lass ihn bei Zimmertemperatur 30 Minuten gehen, bis er etwa doppelt so groß ist.
 6. Mach in der Zwischenzeit die Kräuterbutter: Wasche die Petersilie, tupfe sie trocken und schneide sie klein. Drücke den Knoblauch durch die Presse. Vermenge die weiche Butter mit Petersilie, Knoblauch, Salz und Pfeffer mit einer Gabel.
    - Tipp: Frische Petersilie gibt mehr Geschmack als tiefgekühlte.
 7. Rolle den Teig auf bemehlter Fläche zu einer Platte von etwa 30 × 45 cm aus. Verstreiche die Kräuterbutter gleichmäßig darauf und reibe den Parmesan darüber.
 8. Schneide die Teigplatte quer in 5 Bahnen von etwa 6 cm Breite. Lege die Bahnen übereinander und schneide den Stapel in 6 Quadrate.
 9. Fette die Kastenform ein. Schichte die Quadrate hochkant hinein, wie Karten in einer Schachtel. Decke die Form ab und lass sie nochmals 30 Minuten gehen.
+   - So geht's: Backform vorbereiten
    - Tipp: Es hilft, die Form beim Schichten aufrecht hinzustellen.
 10. Heize den Ofen vor und backe das Brot 35 Minuten. Decke es dann mit Alufolie ab und backe es weitere 20 Minuten.
    - Ofen: 180 °C Ober-/Unterhitze, zweite Schiene von unten, insgesamt 55 Minuten
@@ -622,8 +642,10 @@ Außerdem:
 
 ### Schritte
 1. Trenne das Ei. Das Eigelb brauchst du jetzt für den Teig, das Eiweiß stellst du kalt, du brauchst es später zum Bestreichen.
+   - So geht's: Eier trennen
    - Tipp: Schlage das Ei an der Kante auf und lass das Eigelb zwischen den Schalenhälften hin- und hergleiten, während das Eiweiß in eine Tasse läuft. Es darf kein Eigelb im Eiweiß bleiben.
 2. Gib Mehl und Salz in die Rührschüssel. Füge die weiche Butter in Stücken, das Eigelb und etwas Wasser hinzu.
+   - So geht's: Mürbeteig
 3. Verknete alles mit dem Knethaken und gib das Wasser nach und nach dazu, bis ein glatter Teig entsteht. Insgesamt braucht es etwa eine Tasse.
    - Tipp: Knete nur so lange, bis alles verbunden ist. Zu langes Kneten macht die Butter weich, der Teig klebt. Bröckelt er, hilft 1 bis 2 EL Wasser.
 4. Wickle den Teig in Frischhaltefolie und stelle ihn etwa 30 Minuten kalt.
@@ -692,6 +714,7 @@ Zum Einfetten des Formrands: etwas Butter
 
 ### Schritte
 1. Heize den Backofen vor. Lege den Boden der Springform mit Backpapier aus und fette den Rand leicht mit Butter ein.
+   - So geht's: Backform vorbereiten
    - Ofen: 180 °C Ober-/Unterhitze
 2. Gib Mehl, kalte Butter und Zucker in die Schüssel und verarbeite alles mit dem Handmixer oder Knethaken zu groben Krümeln. Drücke die Masse mit der Hand kurz zusammen und stelle sie kalt.
    - Tipp: Die Streuselmasse hält sich einen Tag im Kühlschrank. Du kannst sie also schon am Vortag machen.
@@ -768,6 +791,7 @@ Füllung:
 
 ### Schritte
 1. Fette den Boden der Springform ein und heize den Backofen vor.
+   - So geht's: Backform vorbereiten
    - Ofen: 180 °C Ober-/Unterhitze (160 °C Heißluft)
 2. Schneide den Schinken in feine Streifen. Schäle die Zwiebeln, viertle sie und schneide sie in dünne Ringe.
 3. Erhitze die Margarine in einer Pfanne und dünste die Zwiebeln darin glasig.
@@ -909,6 +933,7 @@ Zum Verzieren:
 ### Schritte
 1. Mische das Mehl mit dem Backpulver und siebe es auf die Arbeitsfläche.
 2. Gib Puderzucker, Vanillezucker, Mandeln und die kalte Butter nacheinander dazu. Verknete alles mit den Händen zu einem Teig.
+   - So geht's: Mürbeteig
    - Tipp: Knete nur so lange, bis alles verbunden ist. Zu langes Kneten macht die Butter weich, der Teig klebt.
 3. Wickle den Teig in Frischhaltefolie und stelle ihn etwa 40 Minuten kalt.
 4. Heize den Backofen vor und lege die Backbleche mit Backpapier aus.

@@ -173,7 +173,7 @@
     const { rezept, vorJahr } = vorderesRezept();
     const folgt = rezept.status !== 'fertig';
     const karte = h('section', { class: 'monatskarte', 'data-akzent': akzent(+rezept.nr), 'aria-labelledby': 'karte-titel' },
-      folgt ? null : bild(rezept, 'kartenbild'),
+      folgt ? null : h('a', { class: 'bildlink', href: `#/rezept/${rezept.nr}`, tabindex: '-1', 'aria-hidden': 'true' }, bild(rezept, 'kartenbild')),
       h('div', { class: 'karte-text' },
       h('span', { class: 'etikett markierung' }, vorJahr ? T.erstesRezept : rezept.monat),
       vorJahr ? h('span', { class: 'etikett' }, rezept.monat) : null,

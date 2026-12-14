@@ -127,6 +127,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   background: var(--warmwhite); border-radius: var(--radius-karte); box-shadow: var(--schatten);
   overflow: hidden; display: grid;
 }
+.bildlink { display: block; }
 .karte-text { display: grid; gap: 14px; align-content: center; padding: clamp(20px, 3vw, 36px); }
 .monatskarte .titel { margin-top: 2px; }
 .monatskarte .knopf { justify-self: start; margin-top: 12px; }

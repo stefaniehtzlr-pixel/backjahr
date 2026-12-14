@@ -140,7 +140,7 @@ function uebertrageRezepte(text) {
         else if (felder[name]) melde(bereich, name, 'Bereich ist nach dem Weglassen leer und wird in der App ausgeblendet', '');
         continue;
       }
-      out.push(`### ${name}`, ...inhalt, '');
+      out.push(`### ${name}`, ...(name === 'Schritte' ? mitVerweisen(inhalt, monat) : inhalt), '');
     }
   }
   return out;
@@ -152,6 +152,36 @@ const REZEPTBILD = {
   'Mai': 'mai-orangenkuchen.jpg', 'Juni': '06-juni.jpg', 'Juli': '07-juli.jpg', 'August': '08-august.jpg',
   'September': '09-september.jpg', 'Oktober': '10-oktober.jpg', 'November': '11-november.jpg', 'Dezember': '12-dezember.jpg',
 };
+
+// ---------- „So geht's“: Verweise aus Schritten auf Grundlagen (SPEC F14) ----------
+// Je Eintrag: Anfang oder Teil des Schritts und die Grundlage. Höchstens ein Verweis je Schritt.
+const R = 'Rührteig', H = 'Hefeteig', M = 'Mürbeteig', T = 'Eier trennen', E = 'Eischnee schlagen und unterheben',
+  F = 'Backform vorbereiten', G = 'Garprobe (Stäbchenprobe)';
+const SOGEHTS = {
+  'Januar': [['Fette die Gugelhupfform', F], ['Trenne die Eier', T], ['Schlage die Eigelbe', R], ['Schlage das Eiweiß', E], ['Hebe den Eischnee', E], ['Stäbchenprobe', G]],
+  'Februar': [['Boden der Springform', F], ['verknete alles zu einem Teig', M]],
+  'März': [['Fette die Springform', F], ['Trenne die Eier', T], ['Schlage Eigelbe', R], ['Hebe zum Schluss den Eischnee', E], ['Stäbchenprobe', G]],
+  'April': [['Gib das Mehl in die Rührschüssel', H]],
+  'Mai': [['fette den Boden der Springform', F], ['Gib Mehl, Backpulver', R]],
+  'Juni': [['Fette das Backblech', F], ['Schlage die weiche Butter', R]],
+  'Juli': [['Knete alles', H], ['Fette die Kastenform', F]],
+  'August': [['Trenne das Ei', T], ['Gib Mehl und Salz', M]],
+  'September': [['Boden der Springform', F]],
+  'Oktober': [['Fette den Boden der Springform', F]],
+  'Dezember': [['Verknete alles mit den Händen', M]],
+};
+function mitVerweisen(zeilen, monat) {
+  const offen = [...(SOGEHTS[monat] || [])];
+  const out = [];
+  for (const z of zeilen) {
+    out.push(z);
+    if (!/^\d+\.\s/.test(z)) continue;
+    const i = offen.findIndex(([teil]) => z.includes(teil));
+    if (i >= 0) out.push(`   - So geht's: ${offen.splice(i, 1)[0][1]}`);
+  }
+  for (const [teil, ziel] of offen) console.warn(`Verweis nicht gesetzt: ${monat}, „${teil}“ → ${ziel}`);
+  return out;
+}
 
 // ---------- Widmung ----------
 // Abschnitte „## Widmung“, „## So geht's“, „## Hinweis“ aus einer der Inhaltsdateien, wörtlich.
@@ -279,7 +309,7 @@ const p = [
   '## Allgemein',
   widmung.length ? '- Widmung: übernommen.' : '- Widmung: fehlt noch (Willkommensseite zeigt einen neutralen Platzhalter).',
   '- Grundlagen-Übersicht (S6): SPEC nennt einen Einleitungssatz; der Text fehlt in der Inhaltsdatei, wird ausgeblendet.',
-  "- „So geht's“-Verweise aus Schritten auf Grundtechniken (Phase 3): in der Inhaltsdatei noch nicht festgelegt.",
+  "- „So geht's“-Verweise aus Schritten auf Grundlagen: Zuordnung steht in werkzeuge/inhalte-uebertragen.js (SOGEHTS).",
   '',
   '## Erklärbilder Grundlagen (06.12.2026)',
   '- Bildbeschreibungen (für Screenreader) sind Abschriften der Bildtexte, von Claude Code erstellt – bitte gegenlesen (inhalte/backjahr.md, Feld „Bildbeschreibung“).',

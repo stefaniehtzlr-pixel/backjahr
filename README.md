@@ -26,14 +26,11 @@ node werkzeuge/pruefe-inhalte.js
 ```
 3. `material/PRUEFLISTE.md` durchsehen: Dort steht, was weggelassen wurde. „PFLICHTFELD FEHLT“ bedeutet, dass die App beim Rezept einen Hinweis zeigt.
 
-## Widmung
-In `material/inhalte/INTERN_Rezepte_Backjahr_FINAL.md` einen Abschnitt anlegen, dann „Inhalte aktualisieren“:
+## Willkommensseite
+Die Texte stehen in `material/inhalte/INTERN_Rezepte_Backjahr_FINAL.md` unter `## Widmung`, `## So geht's` und `## Hinweis`. Ändern, dann „Inhalte aktualisieren“. Kein voller Name, nichts Privates: Die App ist öffentlich.
 
-```
-## Widmung
-Dein Text, mit Anrede und Unterschrift.
-```
-Kein voller Name, keine Adresse, nichts Privates: Die App und ihre Dateien sind öffentlich. Ohne diesen Abschnitt zeigt die App einen neutralen Satz.
+## Stand 14.12.2026
+Monatsbilder, Widmung, So geht's, Hinweis und „So geht's“-Verweise aus den Schritten (Zuordnung: `SOGEHTS` in `werkzeuge/inhalte-uebertragen.js`).
 
 ## Bilder
 Bilder liegen in `illustrationen/` (etwa 1000 Pixel, unter 150 KB). Neues Bild: dort ablegen, in `sw.js` in die Liste eintragen und dort `VERSION` um eins erhöhen. Nur Bilder verwenden, die du veröffentlichen darfst.
