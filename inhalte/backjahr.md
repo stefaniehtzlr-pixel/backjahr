@@ -121,7 +121,7 @@ Mürbeteig
 Cremiger Käsekuchen mit knusprigem Mürbeteigboden und einer weichen Quarkfüllung.
 
 ### Zeit
-Im Ofen insgesamt etwa 82 bis 84 Minuten (12 bis 14 Minuten Boden, etwa 70 Minuten Kuchen), dazu komplettes Auskühlen.
+Gesamt 1 Stunde 50 Minuten: 40 Minuten Zubereitung, dazu Backzeit. Im Ofen insgesamt etwa 82 bis 84 Minuten (12 bis 14 Minuten Boden, etwa 70 Minuten Kuchen), dazu komplettes Auskühlen.
 
 ### Schwierigkeit
 mittel
@@ -200,7 +200,7 @@ Rührteig
 Saftiger Möhrenkuchen mit Nüssen und Orange, gekrönt von Frischkäse-Frosting und Marzipanmöhrchen.
 
 ### Zeit
-Dazu kommt Auskühlzeit vor dem Frosting.
+Etwa 75 Minuten, davon 40 bis 45 Minuten im Ofen, dazu Auskühlzeit vor dem Frosting.
 
 ### Schwierigkeit
 mittel
@@ -239,7 +239,7 @@ Frosting und Deko:
 2. Wasche die Möhren, schäle sie, schneide die Enden ab und raspele sie fein.
    - Tipp: Frische Möhren sind saftiger als fertig geriebene. Für mehr Biss darfst du gröber raspeln.
 3. Wasche die Orange heiß ab und reibe sie trocken. Reibe die Schale fein ab und presse die Orange aus.
-   - Tipp: Reibe nur die orange Schicht ab.
+   - Tipp: Reibe nur die orange Schicht ab. Das Weiße darunter schmeckt herb.
 4. Trenne die Eier. Schlage das Eiweiß mit dem Salz im hohen Becher sehr steif und stelle es kalt.
    - Tipp: Schüssel und Rührstäbe müssen fettfrei sein. Es darf kein Eigelb ins Eiweiß kommen. Steif ist es, wenn ein Messerschnitt sichtbar bleibt.
 5. Schlage Eigelbe, braunen Zucker, Zucker und Vanillezucker 3 bis 5 Minuten cremig. Rühre dann die weiche Butter unter.
@@ -511,7 +511,7 @@ Hefeteig
 Weiches Zupfbrot aus Hefeteig mit Kräuterbutter und Parmesan, ein Klassiker zu Gegrilltem und Salat.
 
 ### Zeit
-Im Ofen insgesamt 55 Minuten.
+Im Ofen insgesamt 55 Minuten, dazu Vorbereitung und zwei Gehzeiten von je 30 Minuten.
 
 ### Schwierigkeit
 mittel
@@ -664,7 +664,7 @@ fertig
 Saftiger Zwetschgenkuchen mit knusprigem Streuselboden und Streuseln obendrauf, ganz ohne Hefeteig.
 
 ### Zeit
-Keine Gehzeit.
+Etwa 20 Minuten Vorbereitung, dazu 45 Minuten im Ofen. Keine Gehzeit.
 
 ### Schwierigkeit
 leicht
@@ -784,6 +784,9 @@ Füllung:
 ### Backtipps
 - Den Teig nur kurz kneten.
 - Der Kuchen lässt sich besser schneiden, wenn er etwa 10 Minuten abgekühlt ist.
+
+### Geschmack variieren
+- Für Vegetarier:innen: den Speck durch 250 g scharf angebratene Pilze ersetzen.
 
 ### Haltbarkeit & Aufbewahren
 Wegen Schinken und Ei im Kühlschrank aufbewahren.
