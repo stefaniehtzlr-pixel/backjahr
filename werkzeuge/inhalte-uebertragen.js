@@ -154,12 +154,13 @@ const REZEPTBILD = {
 };
 
 // ---------- Widmung ----------
-// Abschnitt „## Widmung“ aus einer der beiden Inhaltsdateien, wörtlich.
-function uebertrageWidmung(...texte) {
+// Abschnitte „## Widmung“, „## So geht's“, „## Hinweis“ aus einer der Inhaltsdateien, wörtlich.
+// Leerzeilen bleiben erhalten (Absätze der Widmung).
+function uebertrageText(name, ...texte) {
   for (const text of texte) {
-    const w = abschnitte(text.replace(/\r\n/g, '\n').split('\n'), '##').find(a => /^Widmung/.test(a.kopf));
-    const zeilen = w ? w.zeilen.filter(z => z.trim() && !z.includes(ZU_PRUEFEN)) : [];
-    if (zeilen.length) return ['## Widmung', '', ...zeilen, ''];
+    const a = abschnitte(text.replace(/\r\n/g, '\n').split('\n'), '##').find(x => x.kopf === name);
+    const inhalt = a ? a.zeilen.filter(z => !z.includes(ZU_PRUEFEN)).join('\n').trim() : '';
+    if (inhalt) return [`## ${name}`, '', ...inhalt.split('\n'), ''];
   }
   return [];
 }
@@ -251,7 +252,10 @@ const heute = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2
 const grundlagen = uebertrageGrundlagen(fs.readFileSync(QUELLE_GRUNDLAGEN, 'utf8')); // zuerst: liefert Grundteig je Monat
 const rezepte = uebertrageRezepte(fs.readFileSync(QUELLE_REZEPTE, 'utf8'));
 
-const widmung = uebertrageWidmung(fs.readFileSync(QUELLE_REZEPTE, 'utf8'), fs.readFileSync(QUELLE_GRUNDLAGEN, 'utf8'));
+const quellTexte = [QUELLE_REZEPTE, QUELLE_GRUNDLAGEN].map(p => fs.readFileSync(p, 'utf8'));
+const widmung = uebertrageText('Widmung', ...quellTexte);
+const soGehts = uebertrageText("So geht's", ...quellTexte);
+const hinweis = uebertrageText('Hinweis', ...quellTexte);
 
 const kopf = [
   '# Backjahr 2027 – Inhalte der App',
@@ -263,7 +267,7 @@ const kopf = [
   '',
 ];
 fs.mkdirSync(path.dirname(ZIEL), { recursive: true });
-fs.writeFileSync(ZIEL, [...kopf, ...widmung, ...rezepte, ...grundlagen].join('\n').replace(/\n{3,}/g, '\n\n'), 'utf8');
+fs.writeFileSync(ZIEL, [...kopf, ...widmung, ...soGehts, ...hinweis, ...rezepte, ...grundlagen].join('\n').replace(/\n{3,}/g, '\n\n'), 'utf8');
 
 // Prüfliste
 const p = [

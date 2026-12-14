@@ -5,6 +5,30 @@
      Unter jedem Abschnitt stehen Felder als „### Feldname“.
      Erzeugt am 14.12.2026 aus material/inhalte/ mit werkzeuge/inhalte-uebertragen.js. -->
 
+## Widmung
+
+Für dich, zu Weihnachten 2026.
+
+Ein Jahr, zwölf Rezepte: Jeden Monat wartet ein Kuchen, ein Brot oder ein Gebäck, das zur Jahreszeit passt. Ich habe sie für dich ausgesucht, damit du das ganze Jahr über etwas Gutes aus dem eigenen Ofen auf den Tisch bringst.
+
+Dieses Backjahr ist ausdrücklich auch für Anfänger:innen gemacht. Du musst nichts können und nichts vorher wissen. Hab keine Angst, wenn du bisher kaum gebacken hast. Jedes Rezept führt dich Schritt für Schritt, mit einem Bildschirm pro Schritt, und alles, was einmal schiefgehen kann, ist erklärt. Und wenn mal etwas nicht aussieht wie auf dem Foto: Es schmeckt trotzdem.
+
+Viel Freude beim Backen, und guten Appetit.
+
+## So geht's
+
+- Am besten auf dem Tablet: Das Backjahr ist für das Tablet gemacht, am schönsten im Querformat, am besten gleich in der Küche. Auf Laptop und Handy funktioniert es auch, die Darstellung ist dort aber nicht ganz so gut.
+- Oben siehst du das Rezept des Monats. Tippe darauf, um loszulegen.
+- Im Überblick siehst du Zeit, Schwierigkeit und die Zutaten. Tippe eine Zutat an, wenn du sie bereitgelegt hast, dann wird sie abgehakt.
+- Mit "Backen starten" geht es Schritt für Schritt weiter. Die App merkt sich, wo du warst.
+- Die aufklappbaren Hilfen geben dir Backtipps, Ideen für andere Geschmacksrichtungen und Hinweise zur Haltbarkeit.
+- Bei "Grundlagen" findest du die wichtigsten Techniken erklärt, zum Beispiel Eier trennen.
+- Über die Monatskacheln kannst du auch andere Monate ansehen. Den Link kannst du auf dem Tablet zum Startbildschirm hinzufügen.
+
+## Hinweis
+
+Hinweis: Dieses Backjahr ist ein kleines, persönliches Geschenk. Die App und die Anleitungen wurden mit KI erstellt. Die Rezepte sind ein Mix: teils aus bestehenden Rezepten und Kochbüchern, teils abgeändert, teils eigene. Auch bei den Fotos ist es gemischt, manche stammen von den Originalrezepten, manche sind eigene. Deshalb bitte nicht weitergeben und nicht veröffentlichen.
+
 ## 01 Januar
 
 ### Titel

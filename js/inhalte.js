@@ -126,12 +126,14 @@ const Inhalte = (() => {
 
   function lese(md) {
     const zeilen = md.replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '').split('\n');
-    const daten = { rezepte: [], grundlagen: [], widmung: '' };
+    const daten = { rezepte: [], grundlagen: [], widmung: '', soGehts: [], hinweis: '' };
     for (const a of teile(zeilen, '##')) {
       try {
         if (/^\d\d\s/.test(a.kopf)) daten.rezepte.push(rezept(a));
         else if (/^Grundlage:/.test(a.kopf)) daten.grundlagen.push(grundlage(a));
-        else if (/^Widmung/.test(a.kopf)) daten.widmung = text(a.zeilen);
+        else if (/^Widmung/.test(a.kopf)) daten.widmung = a.zeilen.join('\n').trim();
+        else if (a.kopf === "So geht's") daten.soGehts = ohneLeer(a.zeilen).map(z => z.replace(/^-\s+/, '').trim());
+        else if (a.kopf === 'Hinweis') daten.hinweis = text(a.zeilen);
       } catch (e) { console.error('Abschnitt nicht lesbar:', a.kopf, e); }
     }
     // Für jeden Monat ein Eintrag, auch wenn er in der Datei fehlt

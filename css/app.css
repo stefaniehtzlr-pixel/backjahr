@@ -112,6 +112,10 @@ h1[tabindex="-1"]:focus { outline: none; }
 .willkommen .titel-gross { font-size: clamp(3rem, 9vw, 4.75rem); }
 .willkommen .zeichen { color: var(--tangerine); }
 .widmung { max-width: 34em; white-space: pre-line; font-size: 1.25rem; }
+.anleitung { max-width: 34em; width: 100%; text-align: left; }
+.anleitung .etikett { display: block; padding-bottom: 10px; border-bottom: 1px solid var(--linie); margin-bottom: 12px; }
+.anleitung ul { padding-left: 20px; display: grid; gap: 8px; }
+.hinweis-fuss { max-width: 48em; margin: 32px auto 0; font-size: 0.8125rem; line-height: 1.5; color: var(--stone); text-align: center; }
 
 .einblendung { position: fixed; inset: 0; z-index: 20; background: var(--alabaster); overflow-y: auto; }
 .einblendung .schliessen { position: absolute; top: 20px; right: var(--rand); }

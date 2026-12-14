@@ -123,18 +123,25 @@
     if (innereSchritte > 0) history.back(); else location.hash = ersatz;
   }
 
+  // Kleiner Hinweis im Fuß von Startseite und Widmung
+  const hinweisFuss = () => daten.hinweis ? h('p', { class: 'hinweis-fuss' }, daten.hinweis) : null;
+
   // ---------- S1 Willkommen ----------
   function willkommenInhalt() {
     return [
       h('span', { class: 'zeichen', svg: S.herz }),
       h('h1', { class: 'titel-gross' }, T.appName),
       h('p', { class: 'widmung' }, daten.widmung || T.widmungPlatzhalter),
+      daten.soGehts.length ? h('section', { class: 'anleitung' },
+        h('h2', { class: 'etikett' }, T.soGehts),
+        h('ul', {}, daten.soGehts.map(z => h('li', {}, z)))) : null,
     ];
   }
   function s1() {
     zeige(h('div', { class: 'willkommen' },
       ...willkommenInhalt(),
-      h('a', { class: 'knopf knopf-haupt', href: '#/start', onclick: () => Speicher.merkeWidmung() }, T.losGehts)));
+      h('a', { class: 'knopf knopf-haupt', href: '#/start', onclick: () => Speicher.merkeWidmung() }, T.losGehts),
+      hinweisFuss()));
   }
   function widmungEinblenden() {
     const schliessen = () => { ebene.remove(); herzKnopf && herzKnopf.focus(); };
@@ -142,7 +149,8 @@
     const ebene = h('div', { class: 'einblendung', role: 'dialog', 'aria-modal': 'true', 'aria-label': T.widmung },
       h('button', { class: 'symbol-knopf schliessen', type: 'button', 'aria-label': T.schliessen, onclick: schliessen, svg: S.kreuz }),
       h('div', { class: 'willkommen' }, ...willkommenInhalt(),
-        h('button', { class: 'knopf knopf-neben', type: 'button', onclick: schliessen }, T.schliessen)));
+        h('button', { class: 'knopf knopf-neben', type: 'button', onclick: schliessen }, T.schliessen),
+        hinweisFuss()));
     ebene.addEventListener('keydown', e => { if (e.key === 'Escape') schliessen(); });
     document.body.append(ebene);
     ebene.querySelector('.schliessen').focus();
@@ -198,7 +206,8 @@
       h('section', { class: 'abschnitt', 'aria-label': 'Monate' }, kacheln),
       h('section', { class: 'abschnitt' },
         h('a', { class: 'grundlagen-link', href: '#/grundlagen' }, h('span', {}, T.grundlagenHinweis), h('span', { class: 'pfeil', svg: S.rechts }))),
-      installiert() ? null : h('p', { class: 'install-tipp nebentext' }, T.installTipp)));
+      installiert() ? null : h('p', { class: 'install-tipp nebentext' }, T.installTipp),
+      hinweisFuss()));
   }
 
   // ---------- S3 Rezept-Überblick ----------
