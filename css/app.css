@@ -58,6 +58,7 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 button { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--tangerine); outline-offset: 3px; border-radius: 6px; }
+h1[tabindex="-1"]:focus { outline: none; }
 
 .seite { max-width: var(--breite); margin: 0 auto; padding: 24px var(--rand) 48px; }
 
@@ -70,6 +71,8 @@ a { color: inherit; }
 .nummern-titel .strich, .schritt-nummer .strich { color: var(--tangerine); font-weight: 600; }
 .etikett { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
 .nebentext { color: var(--stone); }
+.install-tipp { margin-top: 32px; font-size: var(--text-klein); text-align: center; }
+.schritt-seite { touch-action: pan-y; }
 .abschnitt { margin-top: 40px; }
 .abschnitt > .etikett { display: block; padding-bottom: 10px; border-bottom: 1px solid var(--linie); margin-bottom: 16px; }
 

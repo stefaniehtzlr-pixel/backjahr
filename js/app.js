@@ -32,6 +32,7 @@
     leer: 'Dieses Rezept ist noch im Ofen. Schau bald wieder vorbei.',
     fehler: 'Bei diesem Rezept fehlt noch etwas. Steffi kümmert sich darum.',
     schliessen: 'Schließen', widmung: 'Widmung', start: 'Start',
+    installTipp: 'Tipp: Über „Zum Startbildschirm hinzufügen“ hast du dein Backjahr immer griffbereit.',
     zeit: 'Zeit', schwierigkeit: 'Schwierigkeit', ergibt: 'Ergibt',
   };
 
@@ -139,6 +140,18 @@
     ebene.querySelector('.schliessen').focus();
   }
 
+  const installiert = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+
+  // ---------- Bildschirm bleibt an (nur in der Schritt-Ansicht, wo der Browser es kann) ----------
+  let sperre = null;
+  const imSchritt = () => /^#\/rezept\/\d+\/schritt\//.test(location.hash);
+  async function bildschirmAn() {
+    if (sperre || !('wakeLock' in navigator)) return;
+    try { sperre = await navigator.wakeLock.request('screen'); sperre.addEventListener('release', () => { sperre = null; }); } catch (e) { /* still ignorieren */ }
+  }
+  function bildschirmFrei() { if (sperre) { sperre.release().catch(() => {}); sperre = null; } }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && imSchritt()) bildschirmAn(); });
+
   // ---------- S2 Start ----------
   function s2() {
     const { rezept, vorJahr } = vorderesRezept();
@@ -174,7 +187,8 @@
       karte,
       h('section', { class: 'abschnitt', 'aria-label': 'Monate' }, kacheln),
       h('section', { class: 'abschnitt' },
-        h('a', { class: 'grundlagen-link', href: '#/grundlagen' }, h('span', {}, T.grundlagenHinweis), h('span', { class: 'pfeil', svg: S.rechts })))));
+        h('a', { class: 'grundlagen-link', href: '#/grundlagen' }, h('span', {}, T.grundlagenHinweis), h('span', { class: 'pfeil', svg: S.rechts }))),
+      installiert() ? null : h('p', { class: 'install-tipp nebentext' }, T.installTipp)));
   }
 
   // ---------- S3 Rezept-Überblick ----------
@@ -262,7 +276,7 @@
     const zurueck = () => { location.hash = n === 1 ? `#/rezept/${nr}` : `#/rezept/${nr}/schritt/${n - 1}`; };
     const weiter = () => { location.hash = n === m ? `#/rezept/${nr}/fertig` : `#/rezept/${nr}/schritt/${n + 1}`; };
 
-    zeige(h('div', { class: 'schritt-seite' },
+    const seite = h('div', { class: 'schritt-seite' },
       h('header', { class: 'schritt-kopf' },
         h('a', { class: 'symbol-knopf', href: `#/rezept/${nr}`, 'aria-label': T.schliessen, svg: S.kreuz }),
         h('span', { class: 'etikett' }, `${r.monat} · ${r.titel}`)),
@@ -280,7 +294,20 @@
           h('span', { class: 'segment' + (i + 1 < n ? ' erledigt' : i + 1 === n ? ' aktuell' : '') })))),
       h('nav', { class: 'schritt-fuss' },
         h('button', { class: 'knopf knopf-neben', type: 'button', onclick: zurueck }, symbol('links'), T.zurueck),
-        h('button', { class: 'knopf knopf-haupt', type: 'button', onclick: weiter }, n === m ? T.fertig : T.weiter, symbol('rechts')))));
+        h('button', { class: 'knopf knopf-haupt', type: 'button', onclick: weiter }, n === m ? T.fertig : T.weiter, symbol('rechts'))));
+
+    // Wischen: nach links = Weiter, nach rechts = Zurück (nur deutlich waagerechte Bewegungen)
+    let start = null;
+    seite.addEventListener('touchstart', e => { start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    seite.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      dx < 0 ? weiter() : zurueck();
+    }, { passive: true });
+    zeige(seite);
+    bildschirmAn();
   }
 
   // ---------- S5 Fertig ----------
@@ -352,6 +379,7 @@
   function route() {
     if (!daten) return;
     document.querySelectorAll('.einblendung').forEach(e => e.remove());
+    if (!imSchritt()) bildschirmFrei();
     const teile = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     const [a, b, c, d] = teile;
     // Willkommensseite nur beim ersten Öffnen auf diesem Gerät, danach direkt die Startseite
