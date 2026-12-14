@@ -1,12 +1,12 @@
 // Merkt sich den Fortschritt im Browser des Geräts (localStorage). Keine Übertragung an Server.
 // Gespeichert: Widmung gesehen, Zutaten-Haken je Rezept (am Zutatentext), Haken „gebacken“ je Monat,
-// aktueller Schritt je Rezept und das zuletzt begonnene Rezept.
+// Zutaten-Haken der Schritt-Ansicht („schon verwendet“, getrennt), aktueller Schritt je Rezept und das zuletzt begonnene Rezept.
 // Kann der Browser nicht speichern (z. B. privater Modus), läuft alles weiter, nur ohne Gedächtnis.
 'use strict';
 
 const Speicher = (() => {
   const SCHLUESSEL = 'backjahr-v1';
-  const leer = () => ({ widmungGesehen: false, zutaten: {}, gebacken: [], schritt: {}, zuletzt: null });
+  const leer = () => ({ widmungGesehen: false, zutaten: {}, verwendet: {}, gebacken: [], schritt: {}, zuletzt: null });
 
   function lade() {
     try {
@@ -30,7 +30,16 @@ const Speicher = (() => {
       stand.zutaten[nr] = [...liste];
       sichere();
     },
-    zutatenZuruecksetzen(nr) { delete stand.zutaten[nr]; sichere(); },
+    zutatenZuruecksetzen(nr) { delete stand.zutaten[nr]; delete stand.verwendet[nr]; sichere(); },
+
+    // Eigene Haken der Schritt-Ansicht: unabhängig von der Einkaufsliste im Überblick
+    zutatVerwendet: (nr, text) => (stand.verwendet[nr] || []).includes(text),
+    setzeVerwendet(nr, text, an) {
+      const liste = new Set(stand.verwendet[nr] || []);
+      an ? liste.add(text) : liste.delete(text);
+      stand.verwendet[nr] = [...liste];
+      sichere();
+    },
 
     istGebacken: nr => stand.gebacken.includes(nr),
     setzeGebacken(nr, an) {
@@ -38,6 +47,7 @@ const Speicher = (() => {
       if (an) {
         stand.gebacken.push(nr);
         delete stand.schritt[nr];
+        delete stand.verwendet[nr];
         if (stand.zuletzt === nr) stand.zuletzt = null;
       }
       sichere();

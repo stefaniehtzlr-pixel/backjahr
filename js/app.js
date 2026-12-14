@@ -210,6 +210,32 @@
       hinweisFuss()));
   }
 
+  // Zutaten in Gruppen zum Abhaken. Haken werden am Zutatentext gemerkt (Gruppenname davor, falls zwei Gruppen dieselbe Zeile haben)
+  function zutatenGruppen(r, istAn, setze) {
+    return r.zutaten.map(gruppe => h('div', { class: 'zutatengruppe' },
+      gruppe.name ? h('h3', {}, gruppe.name) : null,
+      h('ul', { class: 'zutaten' }, gruppe.eintraege.map(eintrag => {
+        const schluessel = `${gruppe.name}|${eintrag}`;
+        return h('li', { class: 'zutat' }, h('label', {},
+          h('input', { type: 'checkbox', checked: istAn(schluessel), onchange: e => setze(schluessel, e.target.checked) }),
+          h('span', { class: 'kaestchen', svg: S.hakenWeiss }),
+          h('span', { class: 'zutat-text' }, eintrag)));
+      }))));
+  }
+
+  // Zutaten in der Schritt-Ansicht: im Querformat Spalte, im Hochformat hinter dem Knopf (CSS)
+  function schrittZutaten(r) {
+    if (!r.zutaten.length) return null;
+    const knopf = h('button', { class: 'knopf knopf-neben zutaten-knopf', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'schritt-zutaten',
+      onclick: () => knopf.setAttribute('aria-expanded', String(bereich.classList.toggle('offen'))) }, T.zutaten, h('span', { class: 'plus', svg: S.plus }));
+    const bereich = h('aside', { class: 'schritt-zutaten', 'aria-label': T.zutaten },
+      knopf,
+      h('div', { class: 'zutaten-inhalt', id: 'schritt-zutaten' },
+        h('h2', { class: 'etikett' }, T.zutaten),
+        zutatenGruppen(r, s => Speicher.zutatVerwendet(r.nr, s), (s, an) => Speicher.setzeVerwendet(r.nr, s, an))));
+    return bereich;
+  }
+
   // ---------- S3 Rezept-Überblick ----------
   function s3(nr) {
     const r = rezeptNach(nr);
@@ -239,17 +265,7 @@
           h('button', { class: 'knopf knopf-leise', type: 'button',
             onclick: () => { Speicher.setzeGebacken(r.nr, false); s3(nr); } }, T.hakenEntfernen))
       : null;
-    // Zutaten-Haken werden am Zutatentext gemerkt (Gruppenname davor, falls zwei Gruppen dieselbe Zeile haben)
-    const zutatenListe = r.zutaten.map(gruppe => h('div', { class: 'zutatengruppe' },
-      gruppe.name ? h('h3', {}, gruppe.name) : null,
-      h('ul', { class: 'zutaten' }, gruppe.eintraege.map(eintrag => {
-        const schluessel = `${gruppe.name}|${eintrag}`;
-        return h('li', { class: 'zutat' }, h('label', {},
-          h('input', { type: 'checkbox', checked: Speicher.zutatAbgehakt(r.nr, schluessel),
-            onchange: e => Speicher.setzeZutat(r.nr, schluessel, e.target.checked) }),
-          h('span', { class: 'kaestchen', svg: S.hakenWeiss }),
-          h('span', { class: 'zutat-text' }, eintrag)));
-      }))));
+    const zutatenListe = zutatenGruppen(r, s => Speicher.zutatAbgehakt(r.nr, s), (s, an) => Speicher.setzeZutat(r.nr, s, an));
 
     const hilfen = [
       r.backtipps.length ? hilfe(T.backtipps, bloeckeAlsDom(r.backtipps)) : null,
@@ -296,6 +312,7 @@
       h('header', { class: 'schritt-kopf' },
         h('a', { class: 'symbol-knopf', href: `#/rezept/${nr}`, 'aria-label': T.schliessen, svg: S.kreuz }),
         h('span', { class: 'etikett' }, `${r.monat} · ${r.titel}`)),
+      schrittZutaten(r),
       h('article', { class: 'schritt-karte' },
         h('p', { class: 'schritt-nummer', 'aria-hidden': 'true' },
           h('span', { class: 'nummer' }, zweistellig(n)), h('span', { class: 'strich' }, ' / '), h('span', { class: 'gesamt' }, zweistellig(m))),

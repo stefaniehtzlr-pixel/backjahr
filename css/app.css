@@ -181,7 +181,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 .zutatengruppe + .zutatengruppe { margin-top: 24px; }
 .zutatengruppe h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
 .zutaten { list-style: none; padding: 0; }
-.zutat label { display: flex; align-items: flex-start; gap: 16px; min-height: var(--tippflaeche); padding: 12px 0; border-bottom: 1px solid var(--linie); cursor: pointer; }
+.zutat label { position: relative; display: flex; align-items: flex-start; gap: 16px; min-height: var(--tippflaeche); padding: 12px 0; border-bottom: 1px solid var(--linie); cursor: pointer; }
 .zutat input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .kaestchen { flex: none; width: 30px; height: 30px; margin-top: -1px; border: 1.5px solid var(--espresso); border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: var(--warmwhite); transition: background .15s ease; }
 .kaestchen svg { opacity: 0; transform: scale(.6); transition: opacity .15s ease, transform .15s ease; }
@@ -241,6 +241,34 @@ h1[tabindex="-1"]:focus { outline: none; }
 .segment.erledigt { background: rgba(30, 25, 22, 0.45); }
 .segment.aktuell { flex: 3; background: var(--akzent, var(--espresso)); }
 .schritt-fuss { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* Zutaten in der Schritt-Ansicht: Grundform (Hochformat) = Knopf, Liste zugeklappt */
+.schritt-zutaten { margin-top: 12px; }
+.zutaten-knopf { width: 100%; justify-content: space-between; }
+.zutaten-knopf .plus { display: inline-flex; transition: transform .2s ease; }
+.schritt-zutaten.offen .zutaten-knopf .plus { transform: rotate(45deg); }
+.zutaten-inhalt { display: none; margin-top: 8px; padding: 8px 20px 12px; background: var(--warmwhite); border-radius: var(--radius-kasten); box-shadow: var(--schatten); max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; }
+.schritt-zutaten.offen .zutaten-inhalt { display: block; }
+.zutaten-inhalt > .etikett { display: none; }
+.zutaten-inhalt .zutatengruppe { margin-top: 12px; }
+/* Liste offen: Seite bleibt bildschirmhoch, damit „Zurück“ und „Weiter“ sichtbar bleiben */
+.schritt-seite:has(.schritt-zutaten.offen) { height: 100vh; height: 100dvh; min-height: 0; }
+.schritt-seite:has(.schritt-zutaten.offen) .schritt-karte { min-height: 0; overflow-y: auto; justify-content: safe center; }
+/* Querformat ab Tablet-Breite: Spalte rechts (ein Drittel), nur sie scrollt */
+@media (orientation: landscape) and (min-width: 800px) {
+  .schritt-seite { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: 24px; height: 100vh; height: 100dvh; min-height: 0; max-width: 1200px; }
+  .schritt-seite > * { grid-column: 1; }
+  .schritt-seite > .schritt-zutaten { grid-column: 2; grid-row: 1 / -1; margin: 0; min-height: 0; display: flex; flex-direction: column; }
+  .schritt-zutaten .zutaten-knopf { display: none; }
+  .schritt-zutaten .zutaten-inhalt { display: block; flex: 1; min-height: 0; max-height: none; margin: 0; }
+  .zutaten-inhalt > .etikett { display: block; padding: 8px 0 4px; }
+  .schritt-karte { min-height: 0; overflow-y: auto; justify-content: safe center; margin: 12px 0; gap: 16px; padding: 24px 32px; }
+  .schritt-nummer { font-size: 3.25rem; }
+}
+
+@media (orientation: landscape) and (min-width: 800px) and (max-height: 720px) {
+  .schritt-karte { padding: 14px 28px; gap: 12px; }
+}
 
 /* ---------- S5 Fertig ---------- */
 .fertig { text-align: center; display: grid; gap: 28px; justify-items: center; padding-top: 8vh; }
